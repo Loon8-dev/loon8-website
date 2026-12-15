@@ -19,15 +19,47 @@ this site is its own stack in its own repository.
 
 ## 2. Shape
 
-One page, in five parts:
+One page, in seven parts:
 
 | Part | Job |
 |---|---|
 | Hero | the promise, in one sentence, over a live field |
 | The card | one card, two forms: the plastic and its digital twin |
 | The limit | the whole sum, line by line, with real figures |
+| What backs it | the two collateral classes, as peers |
+| Paying it back | the sweep, and why the cash balance stops mattering |
 | Security | what is held, and the things that are never done |
 | Rates and help | the published schedule, and where to ask |
+
+### The promise is zero-balance, not the collateral
+
+The product exists so a customer never has to choose between earning a return
+and being able to spend. Cash held to be spent earns nothing, so the hero
+leads with that: the money keeps working, and the card is how you spend
+against it without selling it.
+
+"Spend without selling" is true of every asset-backed card and is therefore
+not a differentiator. It was the old headline; it is now the consequence.
+
+### Both collateral classes are peers
+
+The authored policy lends more against property (0.75) than against
+securities (0.50), and caps the two together at 0.50 because they fall
+together in a shock. So neither class is the lesser one. The portfolio leads
+because it is the everyday case - no lien work, so a payment settles in a
+moment - and property is described as the larger source, arranged once.
+
+This order is about how often each is used, never about which is better.
+Earlier copy put "your home" in the hero's first sentence and then argued
+the whole page as a portfolio product, which sold neither well.
+
+### Only what the engine can honour
+
+The page states the nightly recompute (which exists) and the sweep (which
+exists, with sources the customer opts into). It does not promise the cash
+counterfactual: the field is declared in the public credit contract, but the
+engine does not serve it yet, so promising it would be a lie told in a
+marketing claim. When it lands upstream, it belongs here.
 
 ## 3. The live background
 

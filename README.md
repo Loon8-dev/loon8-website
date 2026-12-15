@@ -13,6 +13,11 @@ A static site: hand written HTML, CSS and two scripts, built into `dist/` by
 bundler and no runtime dependency. The page weight is whatever the authored
 files weigh, and the build prints that number on every run.
 
+The site sells the zero-balance idea: money kept invested keeps earning, and
+the card is how you spend against it without selling it. Cash held purely to
+be spent is the thing the product removes, so the hero leads there and the
+collateral is the mechanism rather than the headline.
+
 The hero carries a live background: a field of gold points drifting through a
 slow current, drawn with raw WebGL in `src/hero.js`. It is a decoration and
 behaves like one. It never runs under a reduced-motion preference, it stops
