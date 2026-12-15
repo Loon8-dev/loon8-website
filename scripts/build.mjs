@@ -81,6 +81,29 @@ for (const name of ['styles.css', 'hero.js', 'site.js']) {
 
 const layout = readFileSync(join(src, 'layout.html'), 'utf8');
 
+// ── Where the card lives ──────────────────────────────────────────────────
+// "Open an account" and "Sign in" leave this site for the customer app, which
+// is a different origin. That origin is environment data, never written into
+// an artifact: the build takes it from the environment and refuses to fake it.
+//
+// The deploy sets LOON8_APP_URL. Without it there is no app to send anyone
+// to, so the build substitutes a route-relative path and says so loudly: a
+// site that silently links nowhere is worse than a build that complains.
+
+const appUrl = (process.env.LOON8_APP_URL || '').replace(/\/$/, '');
+
+if (!appUrl) {
+  console.warn(
+    'build: LOON8_APP_URL is unset; "Open an account" and "Sign in" point at\n' +
+      '       local routes. Set it to the customer app origin for a real build.',
+  );
+}
+
+/** The app origin, or '' when it is unset and the links stay local. */
+function appHref(path) {
+  return appUrl ? `${appUrl}${path}` : path;
+}
+
 /**
  * Wrap a page body in the layout.
  *
@@ -95,6 +118,17 @@ function page({ body, title, description, depth }) {
     .replaceAll('{{description}}', description)
     .replaceAll('{{home}}', home)
     .replaceAll('{{content}}', body);
+}
+
+/**
+ * Point the two handoff actions at the app. They are written in the markup as
+ * bare routes so the page is complete without the build's environment, and
+ * rewritten here when an origin is known.
+ */
+function handoffs(html) {
+  return html
+    .replaceAll('href="/open-an-account"', `href="${appHref('/open-an-account')}"`)
+    .replaceAll('href="/sign-in"', `href="${appHref('/sign-in')}"`);
 }
 
 /** Title, description, depth and output path for each page. */
@@ -133,7 +167,7 @@ for (const [file, info] of Object.entries(meta)) {
   const body = readFileSync(join(src, file), 'utf8');
   const out = join(dist, info.out);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, page({ body, ...info }));
+  writeFileSync(out, handoffs(page({ body, ...info })));
 }
 
 // ── Report ────────────────────────────────────────────────────────────────
