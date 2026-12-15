@@ -764,7 +764,8 @@ h2.display {
   }
 }
 
-.footer h4 {
+.footer h4,
+.footer h3 {
   color: var(--text-soft);
   font-size: var(--step--1);
   text-transform: uppercase;
