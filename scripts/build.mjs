@@ -31,21 +31,40 @@ function fail(message) {
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, 'assets', 'logos'), { recursive: true });
 
-// ── The logo ──────────────────────────────────────────────────────────────
-// The mark is the group's own, copied in rather than referenced across a
-// repository boundary, so the site builds on its own.
+// ── The logos ─────────────────────────────────────────────────────────────
+// Four masters, each with one job, so a page never scales a mark up from a
+// size it was not drawn for:
 //
-// The master is drawn with `fill="currentColor"`, which in a standalone file
-// has no colour to inherit. An `<img>` cannot inherit the page's colour
-// either, so the mark would render black on this near-black surface. The
-// brand gold is written into the copy so the mark is visible in the header
-// and the footer alike; the master stays untouched.
+//   loon8-logo-small.svg        the coin alone, 100x100   -> favicon only
+//   loon8-logo.svg              the wordmark, 180x100     -> navigation, footer
+//   loon8-logo-big.svg          the full coin, 240x240    -> major sections
+//   loon8-logo-big-tagline.svg  the coin and tagline      -> closing section
+//
+// The two small masters are drawn with `fill="currentColor"`, which a
+// standalone image cannot inherit from the page, so they would render
+// near-black on this surface. The build writes the brand gold into those
+// copies. The two big masters carry their own gold gradients and need no
+// substitution: they are the illustrated emblems, used where the coin is
+// the subject rather than a marker. No master is ever modified.
 
-const logoSource = join(root, '..', 'logo', 'loon8-logo-small.svg');
-if (!existsSync(logoSource)) fail(`the brand mark is missing at ${logoSource}`);
+const logoDir = join(root, '..', 'logo');
 const BRAND_GOLD = '#d4a63a';
-const mark = readFileSync(logoSource, 'utf8').replaceAll('currentColor', BRAND_GOLD);
-writeFileSync(join(dist, 'assets', 'logos', 'loon8-mark.svg'), mark);
+
+/** Master file, shipped name, and whether it is drawn in currentColor. */
+const logos = [
+  ['loon8-logo-small.svg', 'favicon.svg', true],
+  ['loon8-logo.svg', 'loon8.svg', true],
+  ['loon8-logo-big.svg', 'loon8-emblem.svg', false],
+  ['loon8-logo-big-tagline.svg', 'loon8-emblem-tagline.svg', false],
+];
+
+for (const [from, to, recolour] of logos) {
+  const source = join(logoDir, from);
+  if (!existsSync(source)) fail(`the brand asset is missing at ${source}`);
+  let svg = readFileSync(source, 'utf8');
+  if (recolour) svg = svg.replaceAll('currentColor', BRAND_GOLD);
+  writeFileSync(join(dist, 'assets', 'logos', to), svg);
+}
 
 // ── The styles and scripts ────────────────────────────────────────────────
 
@@ -55,10 +74,44 @@ for (const name of ['styles.css', 'hero.js', 'site.js']) {
   cpSync(from, join(dist, 'assets', name));
 }
 
-// ── The page ──────────────────────────────────────────────────────────────
+// ── The pages ─────────────────────────────────────────────────────────────
+// Every page supplies its own <main> and a title; the layout supplies the
+// document, the navigation and the footer. One copy of the frame means the
+// navigation cannot drift between pages.
 
-const index = readFileSync(join(src, 'index.html'), 'utf8');
-writeFileSync(join(dist, 'index.html'), index);
+const layout = readFileSync(join(src, 'layout.html'), 'utf8');
+
+/**
+ * Wrap a page body in the layout.
+ *
+ * `home` is '' for the top-level page and '/' for a page in a subdirectory,
+ * so the navigation's in-page anchors point at the home page from anywhere
+ * else rather than at an id that is not on this page.
+ */
+function page({ body, title, description, depth }) {
+  const home = depth === 0 ? '' : '/';
+  return layout
+    .replaceAll('{{title}}', title)
+    .replaceAll('{{description}}', description)
+    .replaceAll('{{home}}', home)
+    .replaceAll('{{content}}', body);
+}
+
+/** Title and description for each page, keyed by its source file. */
+const meta = {
+  'index.html': {
+    title: 'Loon8 - spend against the assets you already own',
+    description:
+      'A card that lets you spend against the portfolio or the home you already own, without selling either. Your assets keep working. Your limit is explained every day.',
+    depth: 0,
+    out: 'index.html',
+  },
+};
+
+for (const [file, info] of Object.entries(meta)) {
+  const body = readFileSync(join(src, file), 'utf8');
+  writeFileSync(join(dist, info.out), page({ body, ...info }));
+}
 
 // ── Report ────────────────────────────────────────────────────────────────
 // Print what shipped and what it weighs. A page's weight is a design

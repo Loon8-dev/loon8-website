@@ -1,0 +1,119 @@
+<!doctype html>
+<!--
+  SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
+  SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
+  SPDX-FileCopyrightText: Copyright Contributors to the Loon8
+  SPDX-License-Identifier: Apache-2.0
+
+  The shared frame around every page: the document, the navigation and the
+  footer. A page supplies only its own <main> and a title, and the build
+  wraps it.
+
+  The build substitutes four placeholders: the page title (also the social
+  card title), the meta description (also the social card text), the home
+  prefix, and the page's own markup. The home prefix is empty on the top
+  level page and '/' everywhere else, so a nav anchor returns to the home
+  page from a legal page instead of pointing at an id this page does not
+  have.
+
+  The placeholders are written exactly once each. The build replaces every
+  occurrence, so a token named here in prose, or twice in the markup, would
+  be filled twice - which is why this comment describes them rather than
+  quoting them.
+
+  The navigation and footer are markup, not script: every page is complete
+  and navigable with scripting off.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="theme-color" content="#08090c" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/assets/logos/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/logos/favicon.svg" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <link rel="preload" as="image" href="/assets/logos/loon8.svg" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav" id="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="Loon8, home">
+          <img
+            class="brand-wordmark"
+            src="/assets/logos/loon8.svg"
+            alt="Loon8"
+            width="180"
+            height="100"
+          />
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="{{home}}#how">How it works</a>
+          <a href="{{home}}#card">The card</a>
+          <a href="{{home}}#trust">Security</a>
+          <a href="{{home}}#rates">Rates</a>
+          <a href="{{home}}#help">Help</a>
+        </nav>
+        <a class="btn btn-ghost nav-cta" href="/sign-in">Sign in</a>
+      </div>
+    </header>
+
+{{content}}
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="/">
+              <img
+                class="brand-wordmark"
+                src="/assets/logos/loon8.svg"
+                alt="Loon8"
+                width="180"
+                height="100"
+              />
+            </a>
+            <p style="margin-top: var(--gap-sm); max-width: 30ch">
+              A card secured by what you already own.
+            </p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <ul>
+              <li><a href="{{home}}#card">The card</a></li>
+              <li><a href="{{home}}#how">How the limit works</a></li>
+              <li><a href="{{home}}#rates">Rates</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li><a href="{{home}}#trust">Security</a></li>
+              <li><a href="{{home}}#help">Help</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="/legal/terms">Terms</a></li>
+              <li><a href="/legal/privacy">Privacy</a></li>
+              <li><a href="/legal/disclosures">Disclosures</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <span>Copyright the Loon8 contributors.</span>
+          <span>Loon8 is a demonstration bank.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/assets/site.js"></script>
+  </body>
+</html>

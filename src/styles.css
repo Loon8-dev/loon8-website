@@ -182,10 +182,22 @@ h2.display {
   font-size: var(--step-1);
 }
 
-.brand-mark {
-  width: 30px;
-  height: 30px;
+/* The wordmark is the full lockup (coin plus lettering) at 180x100, so the
+   navigation carries the real logo rather than a coin and a typed name. The
+   coin alone is the favicon, where a wordmark would be illegible.
+
+   It is sized by WIDTH, not height: the lockup interleaves the coin with
+   the lettering, so at 54px wide the letters collapse into one another.
+   Ninety pixels is the smallest it still reads at. */
+.brand-wordmark {
+  display: block;
+  height: auto;
+  width: clamp(88px, 12vw, 104px);
   flex: none;
+}
+
+.footer .brand-wordmark {
+  width: 104px;
 }
 
 .nav-links {
@@ -314,6 +326,16 @@ h2.display {
 .hero-inner {
   position: relative;
   z-index: 1;
+}
+
+/* The hero's emblem: the full coin, drawn large. It is a major section, so
+   the illustrated mark is the subject, not a marker beside the text. */
+.hero-emblem {
+  display: block;
+  width: clamp(84px, 11vw, 132px);
+  height: auto;
+  margin-bottom: var(--gap);
+  filter: drop-shadow(0 18px 44px rgba(212, 166, 58, 0.28));
 }
 
 .hero-eyebrow {
@@ -635,6 +657,16 @@ h2.display {
   );
   pointer-events: none;
   z-index: -1;
+}
+
+/* The closing section is the other major moment, so it carries the emblem
+   with the tagline built in, at a size the tagline can actually be read at. */
+.closer-emblem {
+  display: block;
+  width: clamp(190px, 24vw, 260px);
+  height: auto;
+  margin: 0 auto var(--gap-lg);
+  filter: drop-shadow(0 22px 60px rgba(212, 166, 58, 0.22));
 }
 
 .closer h2 {

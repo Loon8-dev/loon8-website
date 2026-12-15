@@ -63,6 +63,26 @@ A decoration has obligations:
 
 ## 4. The design system
 
+### The four marks
+
+There are four logo masters and each has one job, so nothing is ever scaled
+from a size it was not drawn for.
+
+| Master | Used for | Why |
+|---|---|---|
+| the coin alone | favicon | at 16px a wordmark is a smudge |
+| the wordmark lockup | navigation and footer | the full name, wherever the name is the marker |
+| the illustrated coin | the hero | a major section, where the coin is the subject |
+| the coin with the tagline | the closing section | the other major moment, and the only place the tagline reads |
+
+The wordmark is sized by width. It interleaves the coin with the lettering,
+so a height of 30px collapses it to 54px wide and the letters run together;
+it needs about 88px before it resolves.
+
+The small masters are drawn in `currentColor`, which a standalone image
+cannot inherit, so the build writes the brand gold into those copies. The big
+masters carry their own gold gradients.
+
 Tokens in `:root`: a gold pair for accent, a near black ground, a warm off
 white for text, and a fluid type scale that interpolates between a phone and a
 desktop so nothing needs a breakpoint to stay readable. Spacing is a small set
