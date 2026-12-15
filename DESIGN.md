@@ -24,7 +24,7 @@ One page, in eight parts:
 | Part | Job |
 |---|---|
 | Hero | the promise, in one sentence, over a live field |
-| The card | one card, two forms: the plastic and its digital twin |
+| The card | one plastic card, and as many virtual cards as the customer needs |
 | The limit | the whole sum, line by line, with real figures |
 | What backs it | the two collateral classes, as peers |
 | Paying it back | the sweep, and why the cash balance stops mattering |
@@ -138,6 +138,25 @@ beside the files.
 One weight only. The face is a display face here: it sets the brand line and
 nothing else, so shipping a body weight nothing asks for would be bytes nobody
 downloads. Subset to the characters a page can use, it is 6 KB.
+
+### The card pair is two different numbers
+
+The page shows a plastic card and a virtual card together, and it must not
+imply they share a number. They do not: a virtual card is issued with its own
+number, and the customer may hold as many as they like.
+
+There are two distinct things in the domain and the difference matters:
+
+| | Number | How many |
+|---|---|---|
+| Digital twin | shares the physical card's number | at most one per physical card |
+| Virtual (standalone) card | its own number | as many as the customer asks for |
+
+The page shows the second, because it is the one a customer can act on: a
+number for subscriptions, a number for a site they do not trust, a fresh number
+whenever they want one. The card art therefore carries two different masked
+numbers and the caption says so, because a pair of identical numbers would
+teach the reader the opposite of what the product does.
 
 ### The four marks
 
