@@ -479,9 +479,12 @@ h2.display {
     0 40px 80px -30px rgba(0, 0, 0, 0.9),
     inset 0 1px 0 rgba(242, 209, 107, 0.25);
   padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  /* All three parts share one cell and are aligned within it: the mark at
+     the top, the chip dead centre, the details at the bottom. One cell means
+     the chip's centring cannot drift with whatever the other two weigh. */
+  grid-template: 1fr / 1fr;
+  align-items: stretch;
   transform: rotateX(8deg) rotateY(-14deg);
   transition: transform 0.7s var(--ease);
   position: relative;
@@ -530,32 +533,78 @@ h2.display {
   }
 }
 
-/* The card's top edge: the chip on the left, the issuer's mark on the right,
-   which is where both sit on a card a customer actually holds. The mark is
-   inside the card so it turns with the card rather than floating over it. */
-.card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
+/* The card's left edge, top to bottom: the issuer's mark at the top, the chip
+   dead centre, the details along the bottom. All three are children of the
+   card, so they turn with it rather than floating over it. */
+.card-chip {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: start;
+  width: 46px;
+  height: 34px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    147deg,
+    #f7e3a0 0%,
+    #e3c161 18%,
+    #c9a13c 38%,
+    #a67f22 58%,
+    #c8a244 78%,
+    #eed88a 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 222, 0.5),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 2.5px rgba(58, 40, 5, 0.65),
+    0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
-.card-chip {
-  width: 42px;
-  height: 32px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold-dim));
-  opacity: 0.9;
-  flex: none;
+/* The contact pads, drawn to the ISO/IEC 7816 pattern a payment card actually
+   carries: eight pads as C1 C2 C3 across the top, C4 C5 C6 across the middle,
+   and C7 C8 as two wide pads below. Three horizontal isolation grooves are
+   implied by two full-width cuts, the top two rows are divided into thirds,
+   and the bottom row is divided once down the centre.
+
+   It is an SVG in a data URI rather than stacked CSS gradients: gradients
+   cannot confine a vertical groove to one band, and the asymmetry between
+   the three-pad rows and the two-pad row is exactly what makes the shape read
+   as a chip instead of a striped rectangle. Inline means no extra request. */
+.card-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 34' preserveAspectRatio='none'%3E%3Cg stroke='%23342a11' stroke-opacity='0.55' stroke-width='1.1'%3E%3Cpath d='M0 11.33h46'/%3E%3Cpath d='M0 22.66h46'/%3E%3Cpath d='M15.33 0v22.66'/%3E%3Cpath d='M30.66 0v22.66'/%3E%3Cpath d='M23 22.66v11.34'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* The light catching the top edge of the metal, which is what makes a flat
+   gold rectangle look like an object sitting in the plastic. */
+.card-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    170deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.06) 26%,
+    transparent 52%,
+    rgba(52, 36, 4, 0.16) 100%
+  );
 }
 
 /* The wordmark, as it is printed on the plastic. It is dimmed rather than
    faded out: on a real card the ink is a single tone, not a highlight. */
 .card-mark {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
   width: 64px;
   height: auto;
+  max-width: 100%;
   opacity: 0.72;
-  flex: none;
 }
 
 .card-mark--ghost {
@@ -563,6 +612,9 @@ h2.display {
 }
 
 .card-row {
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: stretch;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
