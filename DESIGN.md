@@ -1,0 +1,102 @@
+# loon8-website design
+
+## 1. What this site is for
+
+A person who owns assets and wants to spend against them, without selling
+them, arrives here. They do not know what a borrowing base is and should never
+have to. The site has to do three things, in this order:
+
+1. say what the product is in one sentence a person could repeat,
+2. show the number, because the number is the product - an unconcealed limit,
+   worked out from what they own,
+3. let them open an account or sign in.
+
+Everything else on the page serves those three, or it does not belong.
+
+It is a business site. The platform's documentation engine exists to explain
+APIs to developers; pointing a customer at it would be a category error, so
+this site is its own stack in its own repository.
+
+## 2. Shape
+
+One page, in five parts:
+
+| Part | Job |
+|---|---|
+| Hero | the promise, in one sentence, over a live field |
+| The card | one card, two forms: the plastic and its digital twin |
+| The limit | the whole sum, line by line, with real figures |
+| Security | what is held, and the things that are never done |
+| Rates and help | the published schedule, and where to ask |
+
+## 3. The live background
+
+A near black field with a gold current moving through it. It is built from
+points, not meshes: 900 of them, each with a position, a depth and a phase, so
+the drift is not a single pulse. Depth reads as light, so the far field is
+barely there and the near field glints. The whole field leans a little toward
+the pointer, more so the nearer the point, damped so it reads as a tide rather
+than a jitter.
+
+It is written against raw WebGL with no 3D library. A library would be more
+bytes than the effect, and every byte here is a byte a customer waits for on a
+phone.
+
+### The rules it obeys
+
+A decoration has obligations:
+
+- **It never runs under reduced motion.** The static CSS glow is the complete
+  background for anyone who asked for less movement, and a preference changed
+  mid-visit is honoured immediately.
+- **It stops when it cannot be seen.** Off screen or in a hidden tab, the loop
+  stops asking for frames - not merely skips drawing. A callback that wakes on
+  every refresh to return immediately still keeps the main thread and the GPU
+  warm, so the loop is cancelled outright and restarted when the hero returns.
+- **It caps its own rate.** The motion is slow enough that 45 frames a second
+  is invisible, and a static scene never spins a fan.
+- **It degrades to nothing.** No WebGL, no script, a shader that fails to
+  compile: the CSS glow is what the visitor sees, and nothing is reported as
+  broken.
+- **The content is never inside it.** Text is HTML. The canvas is an empty,
+  decorative layer behind it.
+
+## 4. The design system
+
+Tokens in `:root`: a gold pair for accent, a near black ground, a warm off
+white for text, and a fluid type scale that interpolates between a phone and a
+desktop so nothing needs a breakpoint to stay readable. Spacing is a small set
+of steps; the section rhythm is the largest of them.
+
+Type is a system stack, not a downloaded face. A bank's front door that renders
+in a fallback face while a font arrives is a worse first impression than one
+that never asked for the download, and the page ships no font at all.
+
+The card is drawn in CSS: a 3D tilt on hover, a gold chip, the number masked
+until asked. It is not an image, so it stays sharp at any scale and costs no
+request.
+
+## 5. Money and language
+
+Figures are the real ladder the product produces: counted value, the lendable
+share, the limit, and what is available after what is spent and what is
+pending. The example uses a 25,000 portfolio and shows 25,000 counted, 12,500
+lendable at half, 12,500 limit, 11,940 available after 560 spent.
+
+The prose states what is true of the product rather than what sounds
+reassuring: a slow answer declines, assets are read and never taken into
+custody, a decision records the limit it was checked against.
+
+No vendor is named anywhere in this repository. Market and licence specifics
+are environment data and are not written here.
+
+## 6. What is deliberately absent
+
+- **No framework and no bundler.** Two scripts and one stylesheet, served as
+  written.
+- **No font download.** A system stack.
+- **No tracking, no analytics, no third-party request.** The page makes no
+  network call after its own assets.
+- **No cookie banner**, because there are no cookies to consent to.
+- **No carousel, no autoplay, no interstitial.** The visitor arrived to read
+  something.

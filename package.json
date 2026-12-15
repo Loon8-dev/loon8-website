@@ -1,0 +1,17 @@
+{
+  "name": "loon8-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Loon8 public website: the bank's business front door, a static site with a live WebGL hero. Not a documentation site.",
+  "type": "module",
+  "scripts": {
+    "harvest": "node scripts/harvest.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "lint": "node scripts/check.mjs",
+    "check": "npm run lint && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

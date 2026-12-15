@@ -1,0 +1,417 @@
+<!doctype html>
+<!--
+  SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
+  SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
+  SPDX-FileCopyrightText: Copyright Contributors to the Loon8
+  SPDX-License-Identifier: Apache-2.0
+
+  The Loon8 website: the bank's public front door.
+
+  The page is complete on its own. The hero's live background is an
+  enhancement loaded at the end: with scripting off, or a reduced-motion
+  preference, the CSS glow is the whole background and every word below
+  still reads.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loon8 - spend against the assets you already own</title>
+    <meta
+      name="description"
+      content="A card that lets you spend against the portfolio or the home you already own, without selling either. Your assets keep working. Your limit is explained every day."
+    />
+    <meta name="theme-color" content="#08090c" />
+    <meta property="og:title" content="Loon8 - spend, without selling" />
+    <meta
+      property="og:description"
+      content="A card secured by what you already own. Your assets stay invested. Your limit is recomputed daily and explained in plain language."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/assets/logos/loon8-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <link rel="preload" as="image" href="/assets/logos/loon8-mark.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav" id="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="Loon8, home">
+          <img
+            class="brand-mark"
+            src="/assets/logos/loon8-mark.svg"
+            alt=""
+            width="30"
+            height="30"
+          />
+          <span>Loon8</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#how">How it works</a>
+          <a href="#card">The card</a>
+          <a href="#trust">Security</a>
+          <a href="#rates">Rates</a>
+          <a href="#help">Help</a>
+        </nav>
+        <a class="btn btn-ghost nav-cta" href="/sign-in">Sign in</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ── The hero ──────────────────────────────────────────────────── -->
+      <section class="hero" aria-labelledby="hero-title">
+        <!-- The static layer: what shows before the canvas paints, with
+             scripting off, and under a reduced-motion preference. -->
+        <div class="hero-glow" aria-hidden="true"></div>
+        <canvas
+          class="hero-canvas"
+          id="hero-canvas"
+          aria-hidden="true"
+          width="0"
+          height="0"
+        ></canvas>
+
+        <div class="wrap hero-inner">
+          <span class="eyebrow hero-eyebrow">A card secured by what you own</span>
+          <h1 class="hero-title" id="hero-title">
+            Spend, <span class="accent">without selling</span>.
+          </h1>
+          <p class="hero-sub">
+            Your portfolio and your home can back a spending card without
+            either being sold. You keep the upside. You keep the address. You
+            get a limit that is recomputed every day and shown in plain
+            language, down to the last dollar.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/open-an-account">
+              Open an account
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M3 8h9M8.5 4l4 4-4 4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="#how">See how the limit works</a>
+          </div>
+          <p class="hero-note">
+            No sale. No capital-gains event. No change to what you invest in.
+          </p>
+        </div>
+      </section>
+
+      <!-- ── The card ──────────────────────────────────────────────────── -->
+      <section class="section" id="card" aria-labelledby="card-title">
+        <div class="wrap split">
+          <div data-reveal>
+            <span class="eyebrow">One card, two forms</span>
+            <h2 class="display" id="card-title">
+              A physical card, and the same card in your phone.
+            </h2>
+            <p class="lede" style="margin-top: var(--gap)">
+              The plastic is for the counter. The digital twin shares its
+              number and lives on your phone for the tap. Freeze either in a
+              moment; reveal a number only when you ask, and only to yourself.
+            </p>
+          </div>
+          <div class="card-showcase" data-reveal aria-hidden="true">
+            <div class="credit-card">
+              <div class="card-chip"></div>
+              <div class="card-row">
+                <div>
+                  <div class="card-label">Card number</div>
+                  <div class="card-value">•••• •••• •••• 8842</div>
+                </div>
+                <div>
+                  <div class="card-label">Expires</div>
+                  <div class="card-value">12/30</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── How the limit works ────────────────────────────────────────── -->
+      <section class="section" id="how" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">The limit, explained</span>
+            <h2 class="display" id="how-title">
+              What you can spend is a number we show you the whole of.
+            </h2>
+            <p class="lede" style="margin-top: var(--gap)">
+              Every day your limit is worked out from what your assets are
+              worth, how much of that we will lend against, and what is already
+              committed. Here is the whole sum, for a customer with a
+              portfolio of 25,000.
+            </p>
+          </div>
+
+          <div class="split reverse">
+            <div class="ladder" data-reveal>
+              <div class="ladder-row">
+                <div class="ladder-key">
+                  Counted
+                  <small>Value of the assets that back your card</small>
+                </div>
+                <div class="ladder-value">25,000.00</div>
+              </div>
+              <div class="ladder-row">
+                <div class="ladder-key">
+                  Lendable
+                  <small>A share of that value, set by the product</small>
+                </div>
+                <div class="ladder-value">12,500.00</div>
+              </div>
+              <div class="ladder-row">
+                <div class="ladder-key">
+                  Limit
+                  <small>What your card may draw, today</small>
+                </div>
+                <div class="ladder-value">12,500.00</div>
+              </div>
+              <div class="ladder-row">
+                <div class="ladder-key">
+                  Available
+                  <small>Limit, less what is spent and what is pending</small>
+                </div>
+                <div class="ladder-value">11,940.00</div>
+              </div>
+            </div>
+            <div data-reveal>
+              <h3 class="display" style="font-size: var(--step-2)">
+                A stale price counts for nothing.
+              </h3>
+              <p class="lede" style="margin-top: var(--gap)">
+                If a price we rely on is out of date, it contributes zero to
+                your limit rather than its last known value. The limit is fixed
+                for the day once it is worked out, so it does not flicker while
+                the market moves. It moves tomorrow, deliberately.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Security ─────────────────────────────────────────────────── -->
+      <section class="section" id="trust" aria-labelledby="trust-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Security by construction</span>
+            <h2 class="display" id="trust-title">
+              What we hold, and what we never do.
+            </h2>
+          </div>
+          <div class="grid cols-3">
+            <article class="panel" data-reveal>
+              <span class="num">01</span>
+              <h3>Your assets stay yours</h3>
+              <p>
+                We read the value of what backs your card. We do not take
+                custody of it, and nothing is sold when you spend.
+              </p>
+            </article>
+            <article class="panel" data-reveal>
+              <span class="num">02</span>
+              <h3>Your money never sits with us</h3>
+              <p>
+                We do not hold funds in transit. Every movement settles through
+                the accounts that already hold your money.
+              </p>
+            </article>
+            <article class="panel" data-reveal>
+              <span class="num">03</span>
+              <h3>Every decision is on record</h3>
+              <p>
+                Each tap records the limit it was checked against and when.
+                Nothing is approved on a guess, and a slow answer declines.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Numbers ──────────────────────────────────────────────────── -->
+      <section class="section" aria-label="At a glance">
+        <div class="wrap">
+          <div class="stats" data-reveal>
+            <div>
+              <div class="stat-value">Daily</div>
+              <div class="stat-label">Your limit is recomputed</div>
+            </div>
+            <div>
+              <div class="stat-value">0</div>
+              <div class="stat-label">Assets sold to spend</div>
+            </div>
+            <div>
+              <div class="stat-value">Same day</div>
+              <div class="stat-label">Spend lands as a draw</div>
+            </div>
+            <div>
+              <div class="stat-value">Always</div>
+              <div class="stat-label">A slow answer declines</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Rates ────────────────────────────────────────────────────── -->
+      <section class="section" id="rates" aria-labelledby="rates-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Rates and fees</span>
+            <h2 class="display" id="rates-title">
+              A short schedule, and nothing hidden inside it.
+            </h2>
+            <p class="lede" style="margin-top: var(--gap)">
+              The figures below are the published schedule. A market page sets
+              out the terms that apply where you live.
+            </p>
+          </div>
+          <div class="grid cols-3">
+            <article class="panel" data-reveal>
+              <span class="num">Interest</span>
+              <h3>Charged only on what you draw</h3>
+              <p>
+                The rate applies to the amount you have actually spent. An
+                unused limit costs nothing.
+              </p>
+            </article>
+            <article class="panel" data-reveal>
+              <span class="num">Annual fee</span>
+              <h3>One fee, stated once</h3>
+              <p>
+                The card's yearly fee is shown before you open an account, and
+                never changes without notice.
+              </p>
+            </article>
+            <article class="panel" data-reveal>
+              <span class="num">Foreign use</span>
+              <h3>No surprise on the exchange</h3>
+              <p>
+                Spending in another currency uses the rate the scheme sets,
+                shown on your statement as it was applied.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Help ─────────────────────────────────────────────────────── -->
+      <section class="section" id="help" aria-labelledby="help-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Help</span>
+            <h2 class="display" id="help-title">Questions, and where to ask them.</h2>
+          </div>
+          <div class="grid cols-2">
+            <article class="panel" data-reveal>
+              <h3>If my assets fall in value, do I owe the difference?</h3>
+              <p>
+                No. Your limit is recomputed the next day from what the assets
+                are then worth. What you have already spent is repaid on the
+                terms of your agreement.
+              </p>
+            </article>
+            <article class="panel" data-reveal>
+              <h3>What happens if I am spending when something fails?</h3>
+              <p>
+                A slow or missing answer on a payment always declines. A decline
+                costs you a second; an approval made on a guess would cost much
+                more.
+              </p>
+            </article>
+            <article class="panel" data-reveal>
+              <h3>Can I freeze the card myself?</h3>
+              <p>
+                Yes, in the app, in one tap, and unfreeze it the same way. A
+                frozen card is declined before any decision is made.
+              </p>
+            </article>
+            <article class="panel" data-reveal>
+              <h3>How do I reach a person?</h3>
+              <p>
+                Support is in the app and by email. A demonstration bank has no
+                live contact line; this site exists to show the product.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Closing ──────────────────────────────────────────────────── -->
+      <section class="closer wrap" aria-labelledby="closer-title">
+        <h2 id="closer-title" data-reveal>Open an account in minutes.</h2>
+        <p class="lede" style="margin-inline: auto; text-align: center" data-reveal>
+          Bring the assets you already own. We will show you your limit before
+          you spend a cent.
+        </p>
+        <div
+          class="hero-actions"
+          style="justify-content: center; margin-top: var(--gap-lg)"
+          data-reveal
+        >
+          <a class="btn btn-primary" href="/open-an-account">Open an account</a>
+          <a class="btn btn-ghost" href="/sign-in">Sign in</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="/">
+              <img
+                class="brand-mark"
+                src="/assets/logos/loon8-mark.svg"
+                alt=""
+                width="30"
+                height="30"
+              />
+              <span>Loon8</span>
+            </a>
+            <p style="margin-top: var(--gap-sm); max-width: 30ch">
+              A card secured by what you already own.
+            </p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#card">The card</a></li>
+              <li><a href="#how">How the limit works</a></li>
+              <li><a href="#rates">Rates</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#trust">Security</a></li>
+              <li><a href="#help">Help</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="/legal/terms">Terms</a></li>
+              <li><a href="/legal/privacy">Privacy</a></li>
+              <li><a href="/legal/disclosures">Disclosures</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <span>Copyright the Loon8 contributors.</span>
+          <span>Loon8 is a demonstration bank.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/assets/site.js"></script>
+  </body>
+</html>

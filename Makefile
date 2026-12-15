@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
+# SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
+# SPDX-FileCopyrightText: Copyright Contributors to the Loon8
+# SPDX-License-Identifier: Apache-2.0
+
+# Makefile - loon8-website
+#
+# The bank's public website. It is a static business site: no framework, no
+# runtime dependency, and no documentation engine. The build copies the
+# authored tree into dist/ and writes the brand gold into the mark; nothing is
+# compiled into a bundle.
+
+SHELL := /bin/bash
+PORT ?= 4321
+
+.PHONY: help install build start lint clean
+
+help: ## This help
+	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | \
+		awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
+
+install: ## Nothing to install: the site has no dependencies
+	@echo "the website has no dependencies; nothing to install"
+
+build: ## Build the static site into dist/
+	@node scripts/build.mjs
+
+start: ## Serve the site locally on http://localhost:$(PORT)
+	@PORT=$(PORT) node scripts/serve.mjs
+
+lint: ## Check the site: no banned characters, every link resolves
+	@node scripts/check.mjs
+
+clean: ## Remove build output and scratch
+	@rm -rf dist .tmp

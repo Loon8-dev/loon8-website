@@ -1,0 +1,725 @@
+/* SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
+ * SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
+ * SPDX-FileCopyrightText: Copyright Contributors to the Loon8
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * The Loon8 website design system.
+ *
+ * One file, no framework. The tokens at the top are the whole palette and
+ * type scale; everything below composes them. Gold on near-black is the
+ * brand: the metal of the coin, against the dark of an unlit vault.
+ */
+
+/* ── Tokens ─────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Brand */
+  --gold: #d4a63a;
+  --gold-bright: #f2d16b;
+  --gold-dim: #8a6d26;
+
+  /* Surfaces: near-black, with a touch of blue so the gold reads warm */
+  --ink-900: #08090c;
+  --ink-800: #0d0f14;
+  --ink-700: #14171e;
+  --ink-600: #1c2029;
+
+  /* Text */
+  --text: #f4f1ea;
+  --text-soft: #b9b4a9;
+  --text-dim: #7c7871;
+
+  /* Lines */
+  --line: rgba(244, 241, 234, 0.1);
+  --line-bright: rgba(212, 166, 58, 0.35);
+
+  /* Fluid type scale: the display size grows with the viewport and never
+     needs a breakpoint to stay legible. */
+  --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --step-4: clamp(2.6rem, 1.8rem + 4vw, 5rem);
+  --step-5: clamp(3.4rem, 1.6rem + 8vw, 8rem);
+
+  /* Space */
+  --gap-xs: 0.5rem;
+  --gap-sm: 0.875rem;
+  --gap: 1.5rem;
+  --gap-lg: 3rem;
+  --gap-xl: clamp(3rem, 5vw, 5.5rem);
+
+  --radius: 18px;
+  --radius-lg: 28px;
+  --max: 1180px;
+
+  /* The one easing the site uses; a slow settle reads as expensive. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ink-900);
+  color: var(--text);
+  font-family:
+    system-ui, -apple-system, "Segoe UI", Inter, Cantarell, "Liberation Sans",
+    sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* ── Layout ────────────────────────────────────────────────────────────── */
+
+.wrap {
+  width: min(100% - 2.5rem, var(--max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--gap-xl);
+  position: relative;
+}
+
+.section-head {
+  max-width: 46ch;
+  margin-bottom: var(--gap-lg);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: var(--gap-sm);
+}
+
+h2.display {
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.lede {
+  font-size: var(--step-1);
+  color: var(--text-soft);
+  max-width: 52ch;
+}
+
+/* ── Navigation ────────────────────────────────────────────────────────── */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+.nav[data-scrolled="true"] {
+  background: rgba(8, 9, 12, 0.72);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding-block: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-size: var(--step-1);
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: auto;
+  font-size: var(--step--1);
+  color: var(--text-soft);
+}
+
+.nav-links a {
+  transition: color 0.2s var(--ease);
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-cta {
+  margin-left: var(--gap);
+}
+
+@media (max-width: 820px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-cta {
+    margin-left: auto;
+  }
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease),
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #1a1405;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -18px rgba(212, 166, 58, 0.7);
+}
+
+.btn-ghost {
+  background: rgba(244, 241, 234, 0.03);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  border-color: var(--line-bright);
+  background: rgba(244, 241, 234, 0.06);
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding-block: 8rem 5rem;
+  overflow: clip;
+}
+
+/* The live background. It sits behind everything, ignores the pointer, and
+   is replaced by a still gradient wherever motion is not wanted. */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease);
+}
+
+.hero-canvas[data-live="true"] {
+  opacity: 1;
+}
+
+/* The static layer: a soft radial gold bloom. It is what shows before the
+   canvas paints, with scripting off, and under a reduced-motion
+   preference, so the hero is never a black rectangle. */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      60% 52% at 72% 22%,
+      rgba(212, 166, 58, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      44% 40% at 24% 78%,
+      rgba(242, 209, 107, 0.12),
+      transparent 70%
+    ),
+    radial-gradient(120% 90% at 50% 120%, var(--ink-800), var(--ink-900) 60%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  color: var(--gold-bright);
+}
+
+.hero-title {
+  font-size: var(--step-5);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 620;
+  max-width: 18ch;
+  margin-bottom: var(--gap);
+}
+
+.hero-title .accent {
+  background: linear-gradient(120deg, var(--gold-bright), var(--gold) 60%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: var(--step-1);
+  color: var(--text-soft);
+  max-width: 46ch;
+  margin-bottom: var(--gap-lg);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+  align-items: center;
+}
+
+.hero-note {
+  margin-top: var(--gap);
+  font-size: var(--step--1);
+  color: var(--text-dim);
+}
+
+/* ── The card ──────────────────────────────────────────────────────────── */
+
+.card-showcase {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-block: var(--gap);
+  perspective: 1200px;
+}
+
+.credit-card {
+  width: min(380px, 82vw);
+  aspect-ratio: 1.586;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(150deg, rgba(244, 241, 234, 0.09), rgba(244, 241, 234, 0.02)),
+    linear-gradient(150deg, #16130a, #0b0c10);
+  border: 1px solid var(--line-bright);
+  box-shadow:
+    0 40px 80px -30px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(242, 209, 107, 0.25);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotateX(8deg) rotateY(-14deg);
+  transition: transform 0.7s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.credit-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% -10% auto auto;
+  width: 70%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(242, 209, 107, 0.28), transparent 65%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.card-showcase:hover .credit-card {
+  transform: rotateX(2deg) rotateY(-4deg) translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-showcase:hover .credit-card {
+    transform: rotateX(8deg) rotateY(-14deg);
+  }
+}
+
+.card-chip {
+  width: 42px;
+  height: 32px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-dim));
+  opacity: 0.9;
+}
+
+.card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.card-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.card-value {
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Editorial grid ────────────────────────────────────────────────────── */
+
+.split {
+  display: grid;
+  gap: var(--gap-lg);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--gap-xl);
+  }
+  .split.reverse > :first-child {
+    order: 2;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+@media (min-width: 720px) {
+  .grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.panel {
+  background: linear-gradient(
+    180deg,
+    rgba(244, 241, 234, 0.045),
+    rgba(244, 241, 234, 0.015)
+  );
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  transition:
+    border-color 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.panel:hover {
+  border-color: var(--line-bright);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel:hover {
+    transform: none;
+  }
+}
+
+.panel h3 {
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--gap-xs);
+}
+
+.panel p {
+  color: var(--text-soft);
+  font-size: var(--step-0);
+}
+
+.panel .num {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: var(--gap-sm);
+  display: block;
+}
+
+/* The worked example: counted, lendable, limit, available. */
+.ladder {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ladder-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(244, 241, 234, 0.02);
+}
+
+.ladder-row:last-child {
+  border-bottom: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(212, 166, 58, 0.12),
+    rgba(212, 166, 58, 0.03)
+  );
+}
+
+.ladder-key {
+  color: var(--text-soft);
+  font-size: var(--step-0);
+}
+
+.ladder-key small {
+  display: block;
+  color: var(--text-dim);
+  font-size: var(--step--1);
+}
+
+.ladder-value {
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.ladder-row:last-child .ladder-value {
+  color: var(--gold-bright);
+  font-weight: 650;
+}
+
+/* ── Stats ─────────────────────────────────────────────────────────────── */
+
+.stats {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: var(--gap-lg);
+}
+
+@media (min-width: 820px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-value {
+  font-size: var(--step-3);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--text-dim);
+  font-size: var(--step--1);
+  margin-top: var(--gap-xs);
+}
+
+/* ── Closing call ──────────────────────────────────────────────────────── */
+
+.closer {
+  text-align: center;
+  padding-block: var(--gap-xl);
+  position: relative;
+}
+
+.closer::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -40% 0;
+  height: 90%;
+  background: radial-gradient(
+    50% 60% at 50% 100%,
+    rgba(212, 166, 58, 0.16),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.closer h2 {
+  font-size: var(--step-4);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: var(--gap);
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: var(--gap-lg);
+  color: var(--text-dim);
+  font-size: var(--step--1);
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--gap-lg);
+}
+
+@media (min-width: 760px) {
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+}
+
+.footer h4 {
+  color: var(--text-soft);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--gap-sm);
+  font-weight: 600;
+}
+
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.footer a:hover {
+  color: var(--text);
+}
+
+.footer-legal {
+  margin-top: var(--gap-lg);
+  padding-top: var(--gap);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap) var(--gap-lg);
+  justify-content: space-between;
+  color: var(--text-dim);
+}
+
+/* ── Reveal on scroll: motion that never hides content ─────────────────── */
+
+/* Content is visible by default. Where scripting is on AND motion is
+   allowed, elements start slightly low and fade in as they enter. With no
+   script, or a reduced-motion preference, they are simply visible. */
+html.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+html.motion-ready [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Skip link ─────────────────────────────────────────────────────────── */
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--gold);
+  color: #1a1405;
+  padding: 0.7rem 1rem;
+  border-radius: 0 0 10px 0;
+  z-index: 100;
+  font-weight: 600;
+}
+
+.skip:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}

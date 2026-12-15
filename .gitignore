@@ -1,0 +1,12 @@
+# Build output
+dist/
+
+# Node
+node_modules/
+
+# Scratch space
+.tmp/
+
+# Editor and OS noise
+.DS_Store
+*.swp
