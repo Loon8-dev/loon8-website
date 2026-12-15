@@ -530,12 +530,36 @@ h2.display {
   }
 }
 
+/* The card's top edge: the chip on the left, the issuer's mark on the right,
+   which is where both sit on a card a customer actually holds. The mark is
+   inside the card so it turns with the card rather than floating over it. */
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .card-chip {
   width: 42px;
   height: 32px;
   border-radius: 7px;
   background: linear-gradient(135deg, var(--gold-bright), var(--gold-dim));
   opacity: 0.9;
+  flex: none;
+}
+
+/* The wordmark, as it is printed on the plastic. It is dimmed rather than
+   faded out: on a real card the ink is a single tone, not a highlight. */
+.card-mark {
+  width: 64px;
+  height: auto;
+  opacity: 0.72;
+  flex: none;
+}
+
+.card-mark--ghost {
+  opacity: 0.4;
 }
 
 .card-row {
