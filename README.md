@@ -56,11 +56,25 @@ src/index.html      the home page body, wrapped by the layout
 src/styles.css      the design system: tokens, layout, components
 src/hero.js         the live background (raw WebGL, no dependency)
 src/site.js         navigation state and the reveal observer
+src/fonts/          the brand face, a WOFF2 subset and its OFL licence
 scripts/build.mjs   build: assembles pages, brands the logos, reports weight
 scripts/serve.mjs   a local static server over dist/
-scripts/check.mjs   the artifact and link checks
+scripts/check.mjs   the artifact, link and shipping checks
 scripts/harvest.mjs a no-op, so the shared site lane runs unmodified
 ```
+
+## The brand face
+
+The site uses MuseoModerno, the same face as the app, bundled locally as a
+single WOFF2 subset (`src/fonts/`, about 6 KB) with its licence beside it.
+
+It is a modified MuseoModerno: the brand turns a letter through 180 degrees in
+two places, so the `w` is an upside-down `m` and the `M` an upside-down `W`. It
+is licensed under the SIL Open Font License 1.1 with no Reserved Font Name,
+which allows modification and requires the derivative to ship under the same
+licence - that is why `OFL.txt` is in the repository and in `dist/`.
+
+Only the 600 weight ships, because only the brand line uses the face.
 
 ## The logos
 

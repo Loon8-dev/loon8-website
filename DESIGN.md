@@ -112,6 +112,33 @@ A decoration has obligations:
 
 ## 4. The design system
 
+### The hero is the mark and the tagline
+
+On the first screen the brand is the message. The hero is the coin drawn large
+and "Watch Your Loonie Rise" set in the brand face, then the two actions.
+Nothing else: the product explanation starts one screen down, in the section on
+the limit, because a hero that also explains the product competes with itself.
+
+The coin is a drawn object, not a photographic card, so there is no raster
+image anywhere on the site and nothing to compress, decode or resize.
+
+### The brand face
+
+The face is MuseoModerno, the same one the app uses, bundled locally rather
+than fetched. That matters for two reasons: no third-party host can change what
+a customer sees, and no screen ever renders in a fallback face while a font
+arrives.
+
+It is a modified MuseoModerno - the brand turns a letter through 180 degrees in
+two places, so the lowercase `w` is an upside-down `m` and the capital `M` an
+upside-down `W` - licensed under the SIL Open Font License 1.1 with no Reserved
+Font Name. A derivative must ship under the same licence, so `OFL.txt` travels
+beside the files.
+
+One weight only. The face is a display face here: it sets the brand line and
+nothing else, so shipping a body weight nothing asks for would be bytes nobody
+downloads. Subset to the characters a page can use, it is 6 KB.
+
 ### The four marks
 
 There are four logo masters and each has one job, so nothing is ever scaled

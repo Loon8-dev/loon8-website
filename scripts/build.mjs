@@ -31,6 +31,30 @@ function fail(message) {
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, 'assets', 'logos'), { recursive: true });
 
+// ── The brand face ────────────────────────────────────────────────────────
+// MuseoModerno, the same face the app uses, shipped as two WOFF2 subsets.
+//
+// The masters live in the app repository and are a MODIFIED version of the
+// font: the brand turns a letter through 180 degrees in two places, so the
+// lowercase w is an upside-down m and the capital M an upside-down W. That
+// modified font is what gives the brand its mark, and it is licensed under
+// the SIL Open Font License 1.1 with no Reserved Font Name, which allows
+// modification and requires the derivative to ship under the same licence.
+// OFL.txt therefore ships beside the files and its text is the licence.
+//
+// Each master is 54 KB; subset to the characters a page can use and
+// compressed, each weight is 6 KB. Only two weights are needed because the
+// face is a display face here: 400 for body, 600 for the headline.
+
+const fontDir = join(src, 'fonts');
+const fontFiles = ['museomoderno-semibold.woff2'];
+mkdirSync(join(dist, 'assets', 'fonts'), { recursive: true });
+for (const name of [...fontFiles, 'OFL.txt']) {
+  const from = join(fontDir, name);
+  if (!existsSync(from)) fail(`missing ${name}`);
+  cpSync(from, join(dist, 'assets', 'fonts', name));
+}
+
 // ── The logos ─────────────────────────────────────────────────────────────
 // Four masters, each with one job, so a page never scales a mark up from a
 // size it was not drawn for:

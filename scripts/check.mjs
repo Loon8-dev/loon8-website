@@ -12,7 +12,7 @@
 // It reads the source tree, not the build, so a problem is caught before a
 // build has a chance to hide it.
 
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -239,17 +239,36 @@ if (!hasDist) {
 
   const gzip = (path) => zlib.gzipSync(readFileSync(path), { level: 9 }).length;
 
+  /**
+   * The bytes a visitor pays for one built file: gzipped for text, its own
+   * size for something already compressed. A missing file is a reported
+   * problem, never a crash - running the gate before the build is a
+   * mistake worth a message, not a stack trace.
+   */
+  const built = (path, { compress = true } = {}) => {
+    if (!existsSync(path)) {
+      problems.push(`dist/ is missing ${relative(distRoot, path)}: run \`make build\` first`);
+      return 0;
+    }
+    return compress ? gzip(path) : statSync(path).size;
+  };
+
   const shared = ['assets/styles.css', 'assets/hero.js', 'assets/site.js'].reduce(
-    (sum, name) => sum + gzip(join(distRoot, name)),
+    (sum, name) => sum + built(join(distRoot, name)),
     0,
   );
   const logos = ['favicon.svg', 'loon8.svg', 'loon8-emblem.svg'].reduce(
-    (sum, name) => sum + gzip(join(distRoot, 'assets', 'logos', name)),
+    (sum, name) => sum + built(join(distRoot, 'assets', 'logos', name)),
+    0,
+  );
+  // WOFF2 is already compressed, so it is counted at its own size.
+  const fonts = ['museomoderno-semibold.woff2'].reduce(
+    (sum, name) => sum + built(join(distRoot, 'assets', 'fonts', name), { compress: false }),
     0,
   );
 
   for (const [, out] of PAGES) {
-    const pageBytes = gzip(join(distRoot, out)) + shared + logos;
+    const pageBytes = built(join(distRoot, out)) + shared + logos + fonts;
     if (pageBytes > BUDGET) {
       problems.push(
         `${out}: ${(pageBytes / 1024).toFixed(1)} KiB gzipped, over the ${BUDGET / 1024} KiB budget`,
