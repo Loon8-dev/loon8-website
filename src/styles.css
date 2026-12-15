@@ -458,17 +458,63 @@ h2.display {
 
 /* ── The card ──────────────────────────────────────────────────────────── */
 
+/* Two objects side by side: the plastic and the virtual card it shares a
+   number with. Each is a figure with its own label, because "which one am I
+   looking at" is the only question a pair raises. */
 .card-showcase {
   position: relative;
   display: grid;
-  place-items: center;
-  padding-block: var(--gap) var(--gap-xl);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  align-items: start;
+  padding-block: var(--gap) var(--gap-lg);
   perspective: 1200px;
 }
 
+/* Below a phone-sized split two cards are unreadable: the card's own details
+   cannot shrink past the point where the labels collide, so the pair stacks
+   instead. The order is unchanged - plastic first, then virtual - because the
+   label is what identifies them, not the side they sit on. */
+@media (max-width: 720px) {
+  .card-showcase {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+}
+
+.card-figure {
+  /* The card scales against this box, not against itself: a container cannot
+     resolve its own cqw padding against its own size. */
+  container-type: inline-size;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: var(--gap-sm);
+  min-width: 0;
+}
+
+.card-kind {
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.card-caption {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--text-dim);
+  text-align: center;
+  max-width: 46ch;
+  justify-self: center;
+}
+
 .credit-card {
-  grid-area: 1 / 1;
-  width: min(380px, 78vw);
+  width: 100%;
   aspect-ratio: 1.586;
   border-radius: var(--radius);
   background:
@@ -478,7 +524,9 @@ h2.display {
   box-shadow:
     0 40px 80px -30px rgba(0, 0, 0, 0.9),
     inset 0 1px 0 rgba(242, 209, 107, 0.25);
-  padding: 1.5rem;
+  /* Everything inside the card is sized as a share of the card's width, so
+     the card is legible at any size instead of only at its widest. */
+  padding: 6cqw;
   display: grid;
   /* All three parts share one cell and are aligned within it: the mark at
      the top, the chip dead centre, the details at the bottom. One cell means
@@ -491,25 +539,11 @@ h2.display {
   overflow: hidden;
 }
 
-/* The second card is the same card: offset, dimmed and turned the other way,
-   so the pair reads as one number in two forms rather than two products. */
-.credit-card--under {
-  transform: translate(2.2rem, -1.9rem) rotateX(8deg) rotateY(6deg) scale(0.96);
-  opacity: 0.5;
-  filter: saturate(0.75);
-}
-
-.card-chip--ghost {
-  opacity: 0.45;
-}
-
-.card-caption {
-  grid-area: 2 / 1;
-  margin-top: 2.9rem;
-  font-size: var(--step--1);
-  color: var(--text-dim);
-  text-align: center;
-  max-width: 30ch;
+/* The virtual card faces the other way, so the pair reads as one card turned
+   over rather than two copies of the same object. It is otherwise identical:
+   same number, same mark, same details. */
+.credit-card--virtual {
+  transform: rotateX(8deg) rotateY(14deg);
 }
 
 .credit-card::after {
@@ -523,13 +557,23 @@ h2.display {
   pointer-events: none;
 }
 
-.card-showcase:hover .credit-card {
+/* On hover each card straightens on its own axis: the plastic turns in from
+   the left, the virtual card from the right, so the pair never flips to the
+   same facing. */
+.card-figure:hover .credit-card {
   transform: rotateX(2deg) rotateY(-4deg) translateY(-6px);
 }
 
+.card-figure:hover .credit-card--virtual {
+  transform: rotateX(2deg) rotateY(4deg) translateY(-6px);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .card-showcase:hover .credit-card {
+  .card-figure:hover .credit-card {
     transform: rotateX(8deg) rotateY(-14deg);
+  }
+  .card-figure:hover .credit-card--virtual {
+    transform: rotateX(8deg) rotateY(14deg);
   }
 }
 
@@ -540,8 +584,9 @@ h2.display {
   grid-area: 1 / 1;
   align-self: center;
   justify-self: start;
-  width: 46px;
-  height: 34px;
+  /* The ISO chip's proportions, as a share of the card's own width. */
+  width: 16cqw;
+  height: 11.8cqw;
   border-radius: 4px;
   position: relative;
   overflow: hidden;
@@ -559,25 +604,6 @@ h2.display {
     inset 0 1px 1.5px rgba(255, 255, 255, 0.6),
     inset 0 -1px 2.5px rgba(58, 40, 5, 0.65),
     0 1px 3px rgba(0, 0, 0, 0.5);
-}
-
-/* The contact pads, drawn to the ISO/IEC 7816 pattern a payment card actually
-   carries: eight pads as C1 C2 C3 across the top, C4 C5 C6 across the middle,
-   and C7 C8 as two wide pads below. Three horizontal isolation grooves are
-   implied by two full-width cuts, the top two rows are divided into thirds,
-   and the bottom row is divided once down the centre.
-
-   It is an SVG in a data URI rather than stacked CSS gradients: gradients
-   cannot confine a vertical groove to one band, and the asymmetry between
-   the three-pad rows and the two-pad row is exactly what makes the shape read
-   as a chip instead of a striped rectangle. Inline means no extra request. */
-.card-chip::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 34' preserveAspectRatio='none'%3E%3Cg stroke='%23342a11' stroke-opacity='0.55' stroke-width='1.1'%3E%3Cpath d='M0 11.33h46'/%3E%3Cpath d='M0 22.66h46'/%3E%3Cpath d='M15.33 0v22.66'/%3E%3Cpath d='M30.66 0v22.66'/%3E%3Cpath d='M23 22.66v11.34'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
 }
 
 /* The light catching the top edge of the metal, which is what makes a flat
@@ -601,14 +627,24 @@ h2.display {
   grid-area: 1 / 1;
   align-self: start;
   justify-self: start;
-  width: 64px;
+  width: 20cqw;
   height: auto;
   max-width: 100%;
   opacity: 0.72;
 }
 
-.card-mark--ghost {
-  opacity: 0.4;
+/* The contactless mark where the chip sits: a virtual card has no contacts to
+   show, and the radio symbol is what a card that is only tapped carries. */
+.card-contactless {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: start;
+  width: 11.8cqw;
+  height: 11.8cqw;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23d4a63a' stroke-width='2.1' stroke-linecap='round'%3E%3Cpath d='M9 10a9 9 0 0 1 0 14'/%3E%3Cpath d='M15 6.5a15 15 0 0 1 0 21'/%3E%3Cpath d='M21 3a21 21 0 0 1 0 28'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.85;
 }
 
 .card-row {
@@ -618,20 +654,22 @@ h2.display {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 1rem;
+  gap: 4cqw;
 }
 
 .card-label {
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
+  font-size: 3.2cqw;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--text-dim);
+  white-space: nowrap;
 }
 
 .card-value {
-  font-size: 0.95rem;
-  letter-spacing: 0.14em;
+  font-size: 4.4cqw;
+  letter-spacing: 0.07em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* ── Editorial grid ────────────────────────────────────────────────────── */
