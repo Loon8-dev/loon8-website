@@ -19,7 +19,7 @@ this site is its own stack in its own repository.
 
 ## 2. Shape
 
-One page, in seven parts:
+One page, in eight parts:
 
 | Part | Job |
 |---|---|
@@ -28,8 +28,25 @@ One page, in seven parts:
 | The limit | the whole sum, line by line, with real figures |
 | What backs it | the two collateral classes, as peers |
 | Paying it back | the sweep, and why the cash balance stops mattering |
+| One coffee | the whole product in five steps, for someone who has never borrowed |
 | Security | what is held, and the things that are never done |
 | Rates and help | the published schedule, and where to ask |
+
+### One coffee, told plainly
+
+The section exists for the reader who will not read a rate table. A $5 coffee
+is told as five steps - the tap, the assets untouched, a one-day loan, the
+limit dipping by exactly the price, and the repayment happening in the
+background - then one golden sentence: that five dollars never sat in a
+current account earning nothing.
+
+Plain language is a requirement, not a tone. "LTV", "tranche", "sweep" and
+"collateral" appear nowhere in it.
+
+Two honesty constraints hold it in place. The loan is one day, because the
+limit is a daily letter. The repayment is "in the background", never a stated
+schedule, because one run per line per day is what the ledger enforces and no
+scheduler fires it yet (BRD-17).
 
 ### The promise is zero-balance, not the collateral
 

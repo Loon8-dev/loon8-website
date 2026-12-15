@@ -37,8 +37,13 @@ mkdirSync(join(dist, 'assets', 'logos'), { recursive: true });
 //
 //   loon8-logo-small.svg        the coin alone, 100x100   -> favicon only
 //   loon8-logo.svg              the wordmark, 180x100     -> navigation, footer
-//   loon8-logo-big.svg          the full coin, 240x240    -> major sections
-//   loon8-logo-big-tagline.svg  the coin and tagline      -> closing section
+//   loon8-logo-big.svg          the full coin, 240x240    -> the hero and the close
+//
+// loon8-logo-big-tagline.svg is deliberately NOT shipped. Its tagline is
+// outline paths with the wording only in `aria-label`, so the brand line
+// could not be read, selected, translated or changed per market. The coin is
+// used alone and the tagline is set as text in the page instead. The master
+// stays in the group for whoever re-exports it.
 //
 // The two small masters are drawn with `fill="currentColor"`, which a
 // standalone image cannot inherit from the page, so they would render
@@ -55,7 +60,6 @@ const logos = [
   ['loon8-logo-small.svg', 'favicon.svg', true],
   ['loon8-logo.svg', 'loon8.svg', true],
   ['loon8-logo-big.svg', 'loon8-emblem.svg', false],
-  ['loon8-logo-big-tagline.svg', 'loon8-emblem-tagline.svg', false],
 ];
 
 for (const [from, to, recolour] of logos) {

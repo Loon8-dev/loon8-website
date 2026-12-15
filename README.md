@@ -71,8 +71,13 @@ is ever scaled from a size it was not drawn for:
 |---|---|---|
 | `loon8-logo-small.svg` | the coin alone | **favicon only** |
 | `loon8-logo.svg` | the wordmark lockup | navigation, footer |
-| `loon8-logo-big.svg` | the illustrated coin | the hero, where the coin is the subject |
-| `loon8-logo-big-tagline.svg` | coin plus tagline | the closing section |
+| `loon8-logo-big.svg` | the illustrated coin | the hero and the closing section |
+
+`loon8-logo-big-tagline.svg` is deliberately **not shipped**. Its tagline is
+outline paths with the wording only in `aria-label`, so the brand line could
+not be read, selected, translated or changed per market. The coin is used
+alone and the tagline, "Watch Your Loonie Rise", is set as text in the page.
+The master stays in the group for whoever re-exports it.
 
 The two small masters are drawn with `fill="currentColor"`. A standalone
 image cannot inherit the page's colour, so the build writes the brand gold

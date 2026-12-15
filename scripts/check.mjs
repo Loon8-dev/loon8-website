@@ -243,7 +243,7 @@ if (!hasDist) {
     (sum, name) => sum + gzip(join(distRoot, name)),
     0,
   );
-  const logos = ['favicon.svg', 'loon8.svg', 'loon8-emblem.svg', 'loon8-emblem-tagline.svg'].reduce(
+  const logos = ['favicon.svg', 'loon8.svg', 'loon8-emblem.svg'].reduce(
     (sum, name) => sum + gzip(join(distRoot, 'assets', 'logos', name)),
     0,
   );

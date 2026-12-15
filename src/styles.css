@@ -731,10 +731,23 @@ h2.display {
    with the tagline built in, at a size the tagline can actually be read at. */
 .closer-emblem {
   display: block;
-  width: clamp(190px, 24vw, 260px);
+  width: clamp(140px, 17vw, 190px);
   height: auto;
-  margin: 0 auto var(--gap-lg);
+  margin: 0 auto var(--gap);
   filter: drop-shadow(0 22px 60px rgba(212, 166, 58, 0.22));
+}
+
+/* The brand line. It is text, not lettering in an image, so it is
+   selectable, translatable and changeable per market without a re-export. */
+.closer-tagline {
+  margin-bottom: var(--gap);
+  font-size: var(--step-2);
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  background: linear-gradient(120deg, var(--gold-bright), var(--gold) 65%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .closer h2 {
@@ -742,6 +755,74 @@ h2.display {
   letter-spacing: -0.04em;
   line-height: 1;
   margin-bottom: var(--gap);
+}
+
+/* ── The five steps ────────────────────────────────────────────────────────
+   One purchase told as a sequence. The number is a fixed column so the eye
+   follows the order, and every step is the same size: a step is not less
+   important because it is last. */
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  max-width: 78ch;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: var(--gap);
+  padding-block: var(--gap-lg);
+  border-top: 1px solid var(--line);
+}
+
+.step:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.step-n {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-bright);
+  color: var(--gold-bright);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.step h3 {
+  font-size: var(--step-1);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 620;
+  margin-bottom: 0.45rem;
+}
+
+.step p {
+  color: var(--text-soft);
+  line-height: 1.65;
+  max-width: 60ch;
+}
+
+/* The sentence the section exists for. */
+.step-punch {
+  max-width: 40ch;
+  margin-top: var(--gap-xl);
+  font-size: var(--step-3);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 620;
+  background: linear-gradient(120deg, var(--gold-bright), var(--gold) 65%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
