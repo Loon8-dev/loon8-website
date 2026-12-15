@@ -53,24 +53,88 @@ for (const path of walk(srcRoot)) {
 }
 
 // ── Links resolve ────────────────────────────────────────────────────────
-// An anchor resolves when the target id exists on the page it points at. An
-// internal route (a path, not an anchor) is expected to exist as a page
-// once the site is complete; today the site is the one page, so only the
-// anchors are asserted, and every in-page link must find its target.
+// Two kinds of link, two obligations:
+//
+//   #anchor   the target id must exist on the page it points at,
+//   /route    the route must be a page the build produces, or a route that
+//             leaves the site on purpose (the two actions that hand the
+//             visitor to the application).
+//
+// Both are asserted here, against `src/` for the ids and the build's page map
+// for the routes, so a dead link fails the check instead of the visitor.
 
-const index = readFileSync(join(srcRoot, 'index.html'), 'utf8');
-const ids = new Set(
-  [...index.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]),
+const PAGES = new Map([
+  ['index.html', 'index.html'],
+  ['legal-terms.html', 'legal/terms.html'],
+  ['legal-privacy.html', 'legal/privacy.html'],
+  ['legal-disclosures.html', 'legal/disclosures.html'],
+]);
+
+/** Routes that leave this site on purpose, by design, not by omission. */
+const HANDOFF = new Set(['/open-an-account', '/sign-in']);
+
+/** Page routes the build produces, as a visitor would write them. */
+const ROUTES = new Set(
+  [...PAGES.values()].map((out) => `/${out.replace(/index\.html$/, '').replace(/\.html$/, '')}`),
 );
 
-for (const match of index.matchAll(/href="([^"]+)"/g)) {
-  const href = match[1];
-  if (!href.startsWith('#')) continue; // routes and external links are not this check's job
-  const id = href.slice(1);
-  if (id && !ids.has(id)) {
-    problems.push(`src/index.html: link "#${id}" has no matching id on the page`);
+/** A link to a file with an extension is an asset, not a page route. */
+const isAsset = (href) => /\.[a-z0-9]+$/i.test(href);
+
+/**
+ * Ids that live in each page body rather than in the layout. The layout's
+ * `#main` skip link and the navigation anchors land on these.
+ */
+const BODY_IDS = new Set(['main']);
+
+const linkProblems = [];
+
+/** Ids on the home page, which the layout's navigation anchors land on. */
+const homePageIds = new Set(
+  [...readFileSync(join(srcRoot, 'index.html'), 'utf8').matchAll(/\bid="([^"]+)"/g)].map(
+    (m) => m[1],
+  ),
+);
+
+for (const file of [...PAGES.keys(), 'layout.html']) {
+  const html = readFileSync(join(srcRoot, file), 'utf8');
+
+  // The ids declared on this file, and the home page's ids, because a
+  // navigation anchor always lands on the home page.
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const homeIds = homePageIds;
+
+  for (const match of html.matchAll(/href="([^"]+)"/g)) {
+    // The layout writes its in-page anchors as `{{home}}#id`: at build time
+    // the placeholder becomes '' on the top level page and '/' elsewhere, so
+    // the anchor always lands on the home page's section.
+    const href = match[1].replace('{{home}}', '');
+
+    if (href.startsWith('#')) {
+      const id = href.slice(1);
+      const onPage = ids.has(id) || homeIds.has(id);
+      if (id && !onPage && !BODY_IDS.has(id)) {
+        linkProblems.push(`${file}: link "${match[1]}" has no matching id`);
+      }
+      continue;
+    }
+    if (href.startsWith('/#')) {
+      const id = href.slice(2);
+      if (!homeIds.has(id) && !BODY_IDS.has(id)) {
+        linkProblems.push(`${file}: link "${href}" has no matching id on the home page`);
+      }
+      continue;
+    }
+    if (!href.startsWith('/') || href.startsWith('//')) continue;
+    if (isAsset(href)) continue;
+    const route = href.replace(/\/$/, '') || '/';
+    if (!ROUTES.has(route) && !HANDOFF.has(route)) {
+      linkProblems.push(`${file}: link "${href}" is neither a page nor a handoff route`);
+    }
   }
 }
+
+for (const problem of linkProblems) problems.push(problem);
 
 // ── Report ───────────────────────────────────────────────────────────────
 

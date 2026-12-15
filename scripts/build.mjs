@@ -97,7 +97,7 @@ function page({ body, title, description, depth }) {
     .replaceAll('{{content}}', body);
 }
 
-/** Title and description for each page, keyed by its source file. */
+/** Title, description, depth and output path for each page. */
 const meta = {
   'index.html': {
     title: 'Loon8 - spend against the assets you already own',
@@ -106,11 +106,34 @@ const meta = {
     depth: 0,
     out: 'index.html',
   },
+  'legal-terms.html': {
+    title: 'Terms - Loon8',
+    description:
+      'The terms that apply to a Loon8 account and card: what the limit is, what backs it, how a payment is authorised, and how either side ends the agreement.',
+    depth: 1,
+    out: 'legal/terms.html',
+  },
+  'legal-privacy.html': {
+    title: 'Privacy - Loon8',
+    description:
+      'What Loon8 collects, why, how long it is kept, and what is never done with it. This site itself sets no cookie and makes no third-party request.',
+    depth: 1,
+    out: 'legal/privacy.html',
+  },
+  'legal-disclosures.html': {
+    title: 'Disclosures - Loon8',
+    description:
+      'The disclosures that apply to a Loon8 card: the lender, the fact that assets are read and never taken into custody, and the risk a fall in value carries.',
+    depth: 1,
+    out: 'legal/disclosures.html',
+  },
 };
 
 for (const [file, info] of Object.entries(meta)) {
   const body = readFileSync(join(src, file), 'utf8');
-  writeFileSync(join(dist, info.out), page({ body, ...info }));
+  const out = join(dist, info.out);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, page({ body, ...info }));
 }
 
 // ── Report ────────────────────────────────────────────────────────────────

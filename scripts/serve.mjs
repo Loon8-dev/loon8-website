@@ -42,6 +42,14 @@ createServer((req, res) => {
   }
   if (existsSync(path) && statSync(path).isDirectory()) path = join(path, 'index.html');
 
+  // Extensionless routes: `/legal/terms` resolves to `legal/terms.html`, the
+  // same way a static host maps a page route to its file. A directory route
+  // resolves to its index.
+  if (!existsSync(path) && !extname(path)) {
+    if (existsSync(`${path}.html`)) path = `${path}.html`;
+    else if (existsSync(join(path, 'index.html'))) path = join(path, 'index.html');
+  }
+
   if (!existsSync(path)) {
     // A route the page links to but the site does not yet have: a clean 404
     // that still looks like the site, not a bare server page.
