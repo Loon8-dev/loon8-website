@@ -69,7 +69,12 @@
    and no screen ever renders in a fallback face while a font is fetched.
    One weight only, because the face is a display face here: it sets the
    brand line and nothing else, so shipping a body weight nothing asks for
-   would be bytes nobody downloads. */
+   would be bytes nobody downloads.
+
+   The subset also carries both brand marks as glyphs - U+E100 the wordmark,
+   U+E101 the knot - so the file matches the face it was cut from. The pages
+   still show their marks as SVG: a logo drawn as an image is one a reader
+   can find, select and describe, which a Private Use codepoint cannot be. */
 
 @font-face {
   font-family: "MuseoModerno";

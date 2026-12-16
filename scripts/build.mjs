@@ -32,7 +32,7 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, 'assets', 'logos'), { recursive: true });
 
 // ── The brand face ────────────────────────────────────────────────────────
-// MuseoModerno, the same face the app uses, shipped as two WOFF2 subsets.
+// MuseoModerno, the same face the app uses, shipped as one WOFF2 subset.
 //
 // The masters live in the app repository and are a MODIFIED version of the
 // font: the brand turns a letter through 180 degrees in two places, so the
@@ -43,8 +43,8 @@ mkdirSync(join(dist, 'assets', 'logos'), { recursive: true });
 // OFL.txt therefore ships beside the files and its text is the licence.
 //
 // Each master is 54 KB; subset to the characters a page can use and
-// compressed, each weight is 6 KB. Only two weights are needed because the
-// face is a display face here: 400 for body, 600 for the headline.
+// compressed, it is 7.4 KB. One weight only: the face is a display face here,
+// so 600 sets the brand line and nothing else.
 
 const fontDir = join(src, 'fonts');
 const fontFiles = ['museomoderno-semibold.woff2'];

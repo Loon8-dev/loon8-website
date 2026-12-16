@@ -66,13 +66,18 @@ scripts/harvest.mjs a no-op, so the shared site lane runs unmodified
 ## The brand face
 
 The site uses MuseoModerno, the same face as the app, bundled locally as a
-single WOFF2 subset (`src/fonts/`, about 6 KB) with its licence beside it.
+single WOFF2 subset (`src/fonts/`, about 7.4 KB) with its licence beside it.
 
 It is a modified MuseoModerno: the brand turns a letter through 180 degrees in
 two places, so the `w` is an upside-down `m` and the `M` an upside-down `W`. It
 is licensed under the SIL Open Font License 1.1 with no Reserved Font Name,
 which allows modification and requires the derivative to ship under the same
 licence - that is why `OFL.txt` is in the repository and in `dist/`.
+
+The subset is cut from the app's masters and carries the two brand marks as
+well: U+E100 draws the wordmark and U+E101 the knot, so the file matches the
+face it was cut from. The pages still show their marks as SVG, because a logo
+drawn as an image is one a reader can find, select and describe.
 
 Only the 600 weight ships, because only the brand line uses the face.
 

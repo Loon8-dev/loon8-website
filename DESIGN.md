@@ -135,9 +135,17 @@ upside-down `W` - licensed under the SIL Open Font License 1.1 with no Reserved
 Font Name. A derivative must ship under the same licence, so `OFL.txt` travels
 beside the files.
 
+The face also carries the two brand marks as glyphs: U+E100 draws the wordmark
+and U+E101 the knot, generated from `logo/*.svg` by the app's
+`tool/museomoderno_glyphs.py`. The site still shows its marks as SVG, because a
+logo drawn as an image is an image a reader can find, select and describe; the
+glyphs are there so the subset matches the masters it was cut from, and so a
+surface that only has this file can still draw the mark.
+
 One weight only. The face is a display face here: it sets the brand line and
 nothing else, so shipping a body weight nothing asks for would be bytes nobody
-downloads. Subset to the characters a page can use, it is 6 KB.
+downloads. Subset to the characters a page can use - printable ASCII, the
+bullet that masks the card digits, and the two marks - it is 7.4 KB.
 
 ### The card pair is two different numbers
 
@@ -183,9 +191,10 @@ white for text, and a fluid type scale that interpolates between a phone and a
 desktop so nothing needs a breakpoint to stay readable. Spacing is a small set
 of steps; the section rhythm is the largest of them.
 
-Type is a system stack, not a downloaded face. A bank's front door that renders
-in a fallback face while a font arrives is a worse first impression than one
-that never asked for the download, and the page ships no font at all.
+Type is the brand face, bundled and never fetched. A bank's front door that
+renders in a fallback face while a font arrives is a worse first impression than
+one that never asked for the download; the file is local, subset, and served
+from the site's own origin.
 
 The card is drawn in CSS: a 3D tilt on hover, a gold chip, the number masked
 until asked. It is not an image, so it stays sharp at any scale and costs no
@@ -209,7 +218,7 @@ are environment data and are not written here.
 
 - **No framework and no bundler.** Two scripts and one stylesheet, served as
   written.
-- **No font download.** A system stack.
+- **No font download.** One local WOFF2 subset, no third-party host.
 - **No tracking, no analytics, no third-party request.** The page makes no
   network call after its own assets.
 - **No cookie banner**, because there are no cookies to consent to.
