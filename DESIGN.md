@@ -124,21 +124,21 @@ image anywhere on the site and nothing to compress, decode or resize.
 
 ### The brand face
 
-The face is MuseoModerno, the same one the app uses, bundled locally rather
-than fetched. That matters for two reasons: no third-party host can change what
+The face is Loon8, the same one the app uses, bundled locally rather than
+fetched. That matters for two reasons: no third-party host can change what
 a customer sees, and no screen ever renders in a fallback face while a font
 arrives.
 
 It is a modified MuseoModerno - the brand turns a letter through 180 degrees in
 two places, so the lowercase `w` is an upside-down `m` and the capital `M` an
-upside-down `W` - licensed under the SIL Open Font License 1.1 with no Reserved
-Font Name. A derivative must ship under the same licence, so `OFL.txt` travels
-beside the files.
+upside-down `W`, and the family is renamed to Loon8 - licensed under the SIL
+Open Font License 1.1 with no Reserved Font Name. A derivative must ship under
+the same licence, so `OFL.txt` travels beside the files.
 
 The face also carries the two brand marks as glyphs: U+E100 draws the wordmark
 and U+E101 the knot, generated from `logo/*.svg` by the app's
-`tool/museomoderno_glyphs.py`. The site still shows its marks as SVG, because a
-logo drawn as an image is an image a reader can find, select and describe; the
+`tool/loon8_glyphs.py`. The site still shows its marks as SVG, because a logo
+drawn as an image is an image a reader can find, select and describe; the
 glyphs are there so the subset matches the masters it was cut from, and so a
 surface that only has this file can still draw the mark.
 

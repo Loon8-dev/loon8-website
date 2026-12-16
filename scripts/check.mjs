@@ -262,7 +262,7 @@ if (!hasDist) {
     0,
   );
   // WOFF2 is already compressed, so it is counted at its own size.
-  const fonts = ['museomoderno-semibold.woff2'].reduce(
+  const fonts = ['loon8-semibold.woff2'].reduce(
     (sum, name) => sum + built(join(distRoot, 'assets', 'fonts', name), { compress: false }),
     0,
   );

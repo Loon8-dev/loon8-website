@@ -32,22 +32,23 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, 'assets', 'logos'), { recursive: true });
 
 // ── The brand face ────────────────────────────────────────────────────────
-// MuseoModerno, the same face the app uses, shipped as one WOFF2 subset.
+// Loon8, the face the app uses, shipped as one WOFF2 subset.
 //
-// The masters live in the app repository and are a MODIFIED version of the
-// font: the brand turns a letter through 180 degrees in two places, so the
-// lowercase w is an upside-down m and the capital M an upside-down W. That
-// modified font is what gives the brand its mark, and it is licensed under
-// the SIL Open Font License 1.1 with no Reserved Font Name, which allows
-// modification and requires the derivative to ship under the same licence.
-// OFL.txt therefore ships beside the files and its text is the licence.
+// The masters live in the app repository and are a MODIFIED MuseoModerno:
+// the brand turns a letter through 180 degrees in two places, so the
+// lowercase w is an upside-down m and the capital M an upside-down W, and the
+// family is renamed to Loon8. That modified font is what gives the brand its
+// mark, and it is licensed under the SIL Open Font License 1.1 with no
+// Reserved Font Name, which allows both changes and requires the derivative
+// to ship under the same licence. OFL.txt therefore ships beside the files
+// and its text is the licence.
 //
 // Each master is 54 KB; subset to the characters a page can use and
 // compressed, it is 7.3 KB. One weight only: the face is a display face here,
 // so 600 sets the brand line and nothing else.
 
 const fontDir = join(src, 'fonts');
-const fontFiles = ['museomoderno-semibold.woff2'];
+const fontFiles = ['loon8-semibold.woff2'];
 mkdirSync(join(dist, 'assets', 'fonts'), { recursive: true });
 for (const name of [...fontFiles, 'OFL.txt']) {
   const from = join(fontDir, name);
