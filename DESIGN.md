@@ -145,7 +145,7 @@ surface that only has this file can still draw the mark.
 One weight only. The face is a display face here: it sets the brand line and
 nothing else, so shipping a body weight nothing asks for would be bytes nobody
 downloads. Subset to the characters a page can use - printable ASCII, the
-bullet that masks the card digits, and the two marks - it is 7.4 KB.
+bullet that masks the card digits, and the two marks - it is 7.3 KB.
 
 ### The card pair is two different numbers
 

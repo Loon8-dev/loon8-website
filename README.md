@@ -66,7 +66,7 @@ scripts/harvest.mjs a no-op, so the shared site lane runs unmodified
 ## The brand face
 
 The site uses MuseoModerno, the same face as the app, bundled locally as a
-single WOFF2 subset (`src/fonts/`, about 7.4 KB) with its licence beside it.
+single WOFF2 subset (`src/fonts/`, about 7.3 KB) with its licence beside it.
 
 It is a modified MuseoModerno: the brand turns a letter through 180 degrees in
 two places, so the `w` is an upside-down `m` and the `M` an upside-down `W`. It
@@ -80,6 +80,23 @@ face it was cut from. The pages still show their marks as SVG, because a logo
 drawn as an image is one a reader can find, select and describe.
 
 Only the 600 weight ships, because only the brand line uses the face.
+Only the 600 weight ships, because only the brand line uses the face.
+
+The subset is a build input, not a build output: the file is committed so the
+site has no dependency and no font step to run. Regenerate it from the app's
+master when the face changes:
+
+```bash
+python3 -m pip install --user fonttools brotli
+python3 -m fontTools.subset ../loon8-app/assets/fonts/MuseoModerno-SemiBold.ttf \
+  --flavor=woff2 --unicodes="U+0020-007E,U+2022,U+E100,U+E101" \
+  --name-IDs='*' --layout-features='*' \
+  --output-file=src/fonts/museomoderno-semibold.woff2
+```
+
+The coverage is deliberate: printable ASCII is the copy, the figures and the
+masked card digits; `U+2022` is the bullet that masks those digits; `U+E100`
+and `U+E101` are the two marks.
 
 ## The logos
 

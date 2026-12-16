@@ -43,7 +43,7 @@ mkdirSync(join(dist, 'assets', 'logos'), { recursive: true });
 // OFL.txt therefore ships beside the files and its text is the licence.
 //
 // Each master is 54 KB; subset to the characters a page can use and
-// compressed, it is 7.4 KB. One weight only: the face is a display face here,
+// compressed, it is 7.3 KB. One weight only: the face is a display face here,
 // so 600 sets the brand line and nothing else.
 
 const fontDir = join(src, 'fonts');
