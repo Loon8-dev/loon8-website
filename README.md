@@ -2,7 +2,7 @@
 
 The Loon8 public website: the bank's front door.
 
-This is a business site, not a documentation site. It sells one card to one
+This is a business site, not a documentation site. It sells the Loon8 card to one
 person, in the language a customer reads. The platform's documentation engine
 explains APIs to developers and is not used here.
 
@@ -13,10 +13,13 @@ A static site: hand written HTML, CSS and two scripts, built into `dist/` by
 bundler and no runtime dependency. The page weight is whatever the authored
 files weigh, and the build prints that number on every run.
 
-The site sells the zero-balance idea: money kept invested keeps earning, and
-the card is how you spend against it without selling it. Cash held purely to
-be spent is the thing the product removes, so the hero leads there and the
-collateral is the mechanism rather than the headline.
+The site sells two cards, and keeps them apart. The zero-balance card is the
+consumer debit card: an everyday account kept near zero where the money stays
+invested. The home equity card is a credit line against the equity in a home -
+value less the first mortgage, never the price. Cash held purely to be spent is
+the thing the zero-balance product removes, so the page leads there; the home
+equity card is introduced on its own terms, without the money-keeps-working
+promise.
 
 The hero carries a live background: a field of gold points drifting through a
 slow current, drawn with raw WebGL in `src/hero.js`. It is a decoration and

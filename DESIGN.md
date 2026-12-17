@@ -26,7 +26,7 @@ One page, in eight parts:
 | Hero | the promise, in one sentence, over a live field |
 | The card | one plastic card, and as many virtual cards as the customer needs |
 | The limit | the whole sum, line by line, with real figures |
-| What backs it | the two collateral classes, as peers |
+| What backs it | the two collateral classes, as peers, with property counted as equity |
 | Paying it back | the sweep, and why the cash balance stops mattering |
 | One coffee | the whole product in five steps, for someone who has never borrowed |
 | Security | what is held, and the things that are never done |
@@ -48,15 +48,25 @@ limit is a daily letter. The repayment is "in the background", never a stated
 schedule, because one run per line per day is what the ledger enforces and no
 scheduler fires it yet (BRD-17).
 
-### The promise is zero-balance, not the collateral
+### Two products, and the promise belongs to one of them
 
-The product exists so a customer never has to choose between earning a return
-and being able to spend. Cash held to be spent earns nothing, so the hero
-leads with that: the money keeps working, and the card is how you spend
-against it without selling it.
+The site sells two cards that are not the same product, and the page must
+never elide them:
+
+- **The zero-balance card** is the consumer **debit** card: an everyday
+  account kept near zero, carried by its own debit card. This is where the
+  zero-balance promise lives - cash held to be spent earns nothing, so the
+  customer keeps it invested and spends against it.
+- **The home equity card** is a **credit** line secured by a second charge on
+  the home, drawn through a credit card. It does not earn a return and the
+  page makes no "money keeps working" claim for it. What backs it is the
+  equity left in the house - value less the first mortgage and any charge
+  already registered - never the house's price.
 
 "Spend without selling" is true of every asset-backed card and is therefore
 not a differentiator. It was the old headline; it is now the consequence.
+Calling the whole page "the zero-balance card" mis-sold the home-equity
+product as a debit account; the page now names the two cards separately.
 
 ### Both collateral classes are peers
 
