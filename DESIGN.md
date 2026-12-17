@@ -173,18 +173,26 @@ which audience it serves is the group heading above it.
 The comparison section keeps the same split: a Personal group with the two
 personal cards side by side, then a Business group with Business Earn.
 
-Each card has its own deep jewel-tone face, sheen and product-name ink, while
-the wordmark stays brand gold on all three so they read as one family:
+Each card has its own face, sheen and ink: the personal cards are bright
+gradients, and the business card is silver. White ink on the saturated
+gradients and dark ink on the silver face keep every label readable:
 
 | Card | Palette | Face | Sheen | Product ink |
 |---|---|---|---|---|
-| Earn | Champagne Noir | `#2a2112` to `#090a0d` | gold `#f2d16b` | `#f2d16b` |
-| Equity | Deep Emerald | `#0d2b21` to `#060c0b` | emerald `#35c98d` | `#8fe8c0` |
-| Business Earn | Midnight Cobalt | `#0e2138` to `#060a12` | cobalt `#5c9dff` | `#b8d6ff` |
+| Earn | Electric Violet to Cyan Blue | `#7f00ff` to `#00d2ff` | white | `#ffffff` |
+| Equity | Sunset Coral to Warm Magenta | `#ff512f` to `#dd2476` | white | `#ffffff` |
+| Business Earn | Brushed Silver | `#f4f6f9` to `#b3bcc9` | white | `#1f2937` |
+
+The two bright gradients carry a light dark glaze over the face and a bottom
+scrim behind the details, so the white labels stay readable without muting the
+vivid ends of the gradient.
 
 The palettes live in the card's own custom properties (`--card-face-top`,
-`--card-face-bottom`, `--card-sheen`, `--card-product-ink`, `--card-border`),
-so a variant overrides five slots and the base card CSS stays one block.
+`--card-face-bottom`, `--card-sheen`, `--card-product-ink`, `--card-border`,
+`--card-ink`, `--card-ink-dim`, `--card-mark-filter`, `--card-face`,
+`--card-chip`), so a variant overrides those slots and the base card CSS
+stays one block. The silver card carries a dark wordmark and a silver chip,
+because gold on silver does not read and the card should look like one metal.
 
 The showcase also must not imply that every card shares a number. A virtual
 card is issued with its own number, and the customer may hold as many as they

@@ -563,23 +563,42 @@ h2.display {
   width: 100%;
   aspect-ratio: 1.586;
   border-radius: var(--radius);
-  /* Each card carries its own three colour slots: the face's top and bottom,
-     the sheen that glows behind the corner, and the ink of the product
-     name. The defaults are the Earn palette; the other two variants override
-     the slots below. */
-  --card-face-top: #2a2112;
-  --card-face-bottom: #090a0d;
-  --card-sheen: rgba(242, 209, 107, 0.3);
-  --card-product-ink: var(--gold-bright);
-  --card-border: rgba(242, 209, 107, 0.4);
+  /* Each card carries its own colour slots: the face's two stops, the sheen
+     that glows behind the corner, the ink of the product name and the card
+     details, the border, the chip metal, and the two legibility layers - a
+     light dark glaze over the whole face and a bottom scrim behind the
+     details. The defaults are the Earn palette; the other two variants
+     override the slots below. */
+  --card-face-top: #7f00ff;
+  --card-face-bottom: #00d2ff;
+  --card-sheen: rgba(255, 255, 255, 0.28);
+  --card-product-ink: #ffffff;
+  --card-border: rgba(255, 255, 255, 0.42);
+  --card-ink: #ffffff;
+  --card-ink-dim: rgba(255, 255, 255, 0.82);
+  --card-mark-filter: brightness(0) invert(1) opacity(0.92);
+  --card-glaze: rgba(10, 6, 28, 0.1);
+  --card-scrim: rgba(10, 6, 28, 0.55);
+  --card-face: linear-gradient(150deg, var(--card-face-top), var(--card-face-bottom));
+  --card-chip: linear-gradient(
+    147deg,
+    #f7e3a0 0%,
+    #e3c161 18%,
+    #c9a13c 38%,
+    #a67f22 58%,
+    #c8a244 78%,
+    #eed88a 100%
+  );
   background:
     linear-gradient(150deg, var(--card-sheen), transparent 58%),
-    linear-gradient(150deg, rgba(244, 241, 234, 0.08), rgba(244, 241, 234, 0.015)),
-    linear-gradient(150deg, var(--card-face-top), var(--card-face-bottom));
+    linear-gradient(180deg, transparent 65%, var(--card-scrim) 100%),
+    linear-gradient(var(--card-glaze), var(--card-glaze)),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02)),
+    var(--card-face);
   border: 1px solid var(--card-border);
   box-shadow:
     0 40px 80px -30px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
   /* Everything inside the card is sized as a share of the card's width, so
      the card is legible at any size instead of only at its widest. */
   padding: 6cqw;
@@ -597,27 +616,56 @@ h2.display {
 
 /* The three cards fan from the centre: Earn leans in from the left, Business
    Earn faces straight on, Equity leans in from the right. Each card also
-   has its own palette: Champagne Noir for Earn, Deep Emerald for Equity and
-   Midnight Cobalt for Business Earn. */
+   has its own palette: Electric Violet to Cyan Blue for Earn, Sunset Coral
+   to Warm Magenta for Equity and Brushed Silver for Business Earn. */
 .credit-card--earn {
   transform: rotateX(8deg) rotateY(-14deg);
 }
 
 .credit-card--equity {
-  --card-face-top: #0d2b21;
-  --card-face-bottom: #060c0b;
-  --card-sheen: rgba(53, 201, 141, 0.3);
-  --card-product-ink: #8fe8c0;
-  --card-border: rgba(53, 201, 141, 0.4);
+  --card-face-top: #ff512f;
+  --card-face-bottom: #dd2476;
+  --card-sheen: rgba(255, 255, 255, 0.3);
+  --card-product-ink: #ffffff;
+  --card-border: rgba(255, 255, 255, 0.45);
+  --card-ink: #ffffff;
+  --card-ink-dim: rgba(255, 255, 255, 0.85);
+  --card-mark-filter: brightness(0) invert(1) opacity(0.92);
+  --card-glaze: rgba(10, 6, 28, 0.14);
+  --card-scrim: rgba(10, 6, 28, 0.45);
   transform: rotateX(8deg) rotateY(14deg);
 }
 
+/* Silver is a metal, not a tint: the face is a multi-stop brushed gradient
+   with a dark ink and a dark wordmark, because gold on silver does not
+   read. The chip is silver too, so the card is one material. The glaze and
+   scrim layers are turned off so the metal stays bright. */
 .credit-card--business {
-  --card-face-top: #0e2138;
-  --card-face-bottom: #060a12;
-  --card-sheen: rgba(92, 157, 255, 0.32);
-  --card-product-ink: #b8d6ff;
-  --card-border: rgba(92, 157, 255, 0.42);
+  --card-face: linear-gradient(
+    135deg,
+    #f4f6f9 0%,
+    #c9d1dc 28%,
+    #eef2f7 46%,
+    #b3bcc9 70%,
+    #d8dee6 100%
+  );
+  --card-sheen: rgba(255, 255, 255, 0.55);
+  --card-product-ink: #1f2937;
+  --card-border: rgba(255, 255, 255, 0.7);
+  --card-ink: #1f2937;
+  --card-ink-dim: rgba(31, 41, 55, 0.68);
+  --card-mark-filter: brightness(0) opacity(0.74);
+  --card-glaze: transparent;
+  --card-scrim: transparent;
+  --card-chip: linear-gradient(
+    147deg,
+    #ffffff 0%,
+    #d7dde6 18%,
+    #aab4c2 38%,
+    #7f8a9b 58%,
+    #b7c0cd 78%,
+    #e8edf3 100%
+  );
   transform: rotateX(8deg);
 }
 
@@ -663,15 +711,7 @@ h2.display {
   border-radius: 4px;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    147deg,
-    #f7e3a0 0%,
-    #e3c161 18%,
-    #c9a13c 38%,
-    #a67f22 58%,
-    #c8a244 78%,
-    #eed88a 100%
-  );
+  background: var(--card-chip);
   box-shadow:
     inset 0 0 0 1px rgba(255, 248, 222, 0.5),
     inset 0 1px 1.5px rgba(255, 255, 255, 0.6),
@@ -704,6 +744,7 @@ h2.display {
   height: auto;
   max-width: 100%;
   opacity: 0.72;
+  filter: var(--card-mark-filter);
 }
 
 /* The product name on the card face, in the brand face: the card itself
@@ -743,13 +784,14 @@ h2.display {
   font-size: 3.2cqw;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: var(--card-ink-dim);
   white-space: nowrap;
 }
 
 .card-value {
   font-size: 4.4cqw;
   letter-spacing: 0.07em;
+  color: var(--card-ink);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
