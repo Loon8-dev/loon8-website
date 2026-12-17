@@ -48,25 +48,29 @@ limit is a daily letter. The repayment is "in the background", never a stated
 schedule, because one run per line per day is what the ledger enforces and no
 scheduler fires it yet (BRD-17).
 
-### Two products, and the promise belongs to one of them
+### Three products, and the promise belongs to one of them
 
-The site sells two cards that are not the same product, and the page must
+The site sells three cards that are not the same product, and the page must
 never elide them:
 
-- **The zero-balance card** is the consumer **debit** card: an everyday
-  account kept near zero, carried by its own debit card. This is where the
-  zero-balance promise lives - cash held to be spent earns nothing, so the
-  customer keeps it invested and spends against it.
-- **The home equity card** is a **credit** line secured by a second charge on
-  the home, drawn through a credit card. It does not earn a return and the
-  page makes no "money keeps working" claim for it. What backs it is the
-  equity left in the house - value less the first mortgage and any charge
-  already registered - never the house's price.
+- **Earn** is the consumer **debit** card: an everyday account kept near zero,
+  carried by its own debit card. This is where the zero-balance promise lives
+  - cash held to be spent earns nothing, so the customer keeps it invested
+  and spends against it.
+- **Business Earn** is the same zero-balance account and debit card for a
+  business: a business account kept near zero, funded from the business's own
+  cash as it is spent. It is the same product as Earn, for a business.
+- **Equity** is a **credit** line secured by a second charge on the home,
+  drawn through a credit card. It does not earn a return and the page makes
+  no "money keeps working" claim for it. What backs it is the equity left in
+  the house - value less the first mortgage and any charge already registered
+  - never the house's price.
 
 "Spend without selling" is true of every asset-backed card and is therefore
 not a differentiator. It was the old headline; it is now the consequence.
-Calling the whole page "the zero-balance card" mis-sold the home-equity
-product as a debit account; the page now names the two cards separately.
+Calling the whole page "the zero-balance card" mis-sold the Equity credit
+product as a debit account; the page now names the products Earn, Business
+Earn and Equity separately.
 
 ### Both collateral classes are peers
 

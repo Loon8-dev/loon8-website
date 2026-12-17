@@ -13,13 +13,13 @@ A static site: hand written HTML, CSS and two scripts, built into `dist/` by
 bundler and no runtime dependency. The page weight is whatever the authored
 files weigh, and the build prints that number on every run.
 
-The site sells two cards, and keeps them apart. The zero-balance card is the
-consumer debit card: an everyday account kept near zero where the money stays
-invested. The home equity card is a credit line against the equity in a home -
-value less the first mortgage, never the price. Cash held purely to be spent is
-the thing the zero-balance product removes, so the page leads there; the home
-equity card is introduced on its own terms, without the money-keeps-working
-promise.
+The site sells three cards, and keeps them apart. Earn is the consumer debit
+card: an everyday account kept near zero where the money stays invested.
+Business Earn is the same zero-balance account and debit card for a business.
+Equity is a credit line against the equity in a home - value less the first
+mortgage, never the price. Cash held purely to be spent is the thing the
+zero-balance product removes, so the page leads there; Equity is introduced on
+its own terms, without the money-keeps-working promise.
 
 The hero carries a live background: a field of gold points drifting through a
 slow current, drawn with raw WebGL in `src/hero.js`. It is a decoration and
