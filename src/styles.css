@@ -463,28 +463,69 @@ h2.display {
 
 /* ── The card ──────────────────────────────────────────────────────────── */
 
-/* Two objects side by side: the plastic and the virtual card it shares a
-   number with. Each is a figure with its own label, because "which one am I
-   looking at" is the only question a pair raises. */
+/* Three objects in two groups: Personal (Earn, Equity) and Business
+   (Business Earn). Each card is a figure with its own label, because the
+   card face says which product it is and the caption says what it does. */
 .card-showcase {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gap);
+  grid-template-columns: 2fr 1fr;
+  gap: var(--gap-lg);
   align-items: start;
   padding-block: var(--gap) var(--gap-lg);
   perspective: 1200px;
 }
 
-/* Below a phone-sized split two cards are unreadable: the card's own details
-   cannot shrink past the point where the labels collide, so the pair stacks
-   instead. The order is unchanged - plastic first, then virtual - because the
-   label is what identifies them, not the side they sit on. */
-@media (max-width: 720px) {
+.card-group {
+  min-width: 0;
+}
+
+.card-group--business {
+  border-left: 1px solid var(--line);
+  padding-left: var(--gap-lg);
+}
+
+.card-group-title {
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: var(--gap);
+  font-weight: 600;
+}
+
+.card-group-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+/* A single card in a group is centred in its half so the two halves read as
+   peer groups rather than one wide row and one lone card. */
+.card-group--business .card-group-grid {
+  grid-template-columns: 1fr;
+}
+
+/* Below a desktop split three cards are unreadable: the card's own details
+   cannot shrink past the point where the labels collide, so the groups stack
+   and the cards inside them stack too. The order stays Personal (Earn,
+   Equity) then Business (Business Earn) - the product names are what identify
+   them, not the side they sit on. */
+@media (max-width: 960px) {
   .card-showcase {
     grid-template-columns: 1fr;
     max-width: 340px;
     margin-inline: auto;
+  }
+  .card-group--business {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: var(--gap-lg);
+  }
+  .card-group-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -522,13 +563,23 @@ h2.display {
   width: 100%;
   aspect-ratio: 1.586;
   border-radius: var(--radius);
+  /* Each card carries its own three colour slots: the face's top and bottom,
+     the sheen that glows behind the corner, and the ink of the product
+     name. The defaults are the Earn palette; the other two variants override
+     the slots below. */
+  --card-face-top: #2a2112;
+  --card-face-bottom: #090a0d;
+  --card-sheen: rgba(242, 209, 107, 0.3);
+  --card-product-ink: var(--gold-bright);
+  --card-border: rgba(242, 209, 107, 0.4);
   background:
-    linear-gradient(150deg, rgba(244, 241, 234, 0.09), rgba(244, 241, 234, 0.02)),
-    linear-gradient(150deg, #16130a, #0b0c10);
-  border: 1px solid var(--line-bright);
+    linear-gradient(150deg, var(--card-sheen), transparent 58%),
+    linear-gradient(150deg, rgba(244, 241, 234, 0.08), rgba(244, 241, 234, 0.015)),
+    linear-gradient(150deg, var(--card-face-top), var(--card-face-bottom));
+  border: 1px solid var(--card-border);
   box-shadow:
     0 40px 80px -30px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(242, 209, 107, 0.25);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
   /* Everything inside the card is sized as a share of the card's width, so
      the card is legible at any size instead of only at its widest. */
   padding: 6cqw;
@@ -538,17 +589,36 @@ h2.display {
      the chip's centring cannot drift with whatever the other two weigh. */
   grid-template: 1fr / 1fr;
   align-items: stretch;
-  transform: rotateX(8deg) rotateY(-14deg);
+  transform: rotateX(8deg);
   transition: transform 0.7s var(--ease);
   position: relative;
   overflow: hidden;
 }
 
-/* The virtual card faces the other way, so the pair reads as one card turned
-   over rather than two copies of the same object. It is otherwise identical:
-   same number, same mark, same details. */
-.credit-card--virtual {
+/* The three cards fan from the centre: Earn leans in from the left, Business
+   Earn faces straight on, Equity leans in from the right. Each card also
+   has its own palette: Champagne Noir for Earn, Deep Emerald for Equity and
+   Midnight Cobalt for Business Earn. */
+.credit-card--earn {
+  transform: rotateX(8deg) rotateY(-14deg);
+}
+
+.credit-card--equity {
+  --card-face-top: #0d2b21;
+  --card-face-bottom: #060c0b;
+  --card-sheen: rgba(53, 201, 141, 0.3);
+  --card-product-ink: #8fe8c0;
+  --card-border: rgba(53, 201, 141, 0.4);
   transform: rotateX(8deg) rotateY(14deg);
+}
+
+.credit-card--business {
+  --card-face-top: #0e2138;
+  --card-face-bottom: #060a12;
+  --card-sheen: rgba(92, 157, 255, 0.32);
+  --card-product-ink: #b8d6ff;
+  --card-border: rgba(92, 157, 255, 0.42);
+  transform: rotateX(8deg);
 }
 
 .credit-card::after {
@@ -557,27 +627,25 @@ h2.display {
   inset: -40% -10% auto auto;
   width: 70%;
   aspect-ratio: 1;
-  background: radial-gradient(circle, rgba(242, 209, 107, 0.28), transparent 65%);
+  background: radial-gradient(circle, var(--card-sheen), transparent 65%);
   filter: blur(10px);
   pointer-events: none;
 }
 
-/* On hover each card straightens on its own axis: the plastic turns in from
-   the left, the virtual card from the right, so the pair never flips to the
-   same facing. */
+/* On hover each card straightens on its own axis, so none flips to the
+   another's facing. */
 .card-figure:hover .credit-card {
-  transform: rotateX(2deg) rotateY(-4deg) translateY(-6px);
-}
-
-.card-figure:hover .credit-card--virtual {
-  transform: rotateX(2deg) rotateY(4deg) translateY(-6px);
+  transform: rotateX(2deg) translateY(-6px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-figure:hover .credit-card {
+  .card-figure:hover .credit-card--earn {
     transform: rotateX(8deg) rotateY(-14deg);
   }
-  .card-figure:hover .credit-card--virtual {
+  .card-figure:hover .credit-card--business {
+    transform: rotateX(8deg);
+  }
+  .card-figure:hover .credit-card--equity {
     transform: rotateX(8deg) rotateY(14deg);
   }
 }
@@ -638,18 +706,27 @@ h2.display {
   opacity: 0.72;
 }
 
-/* The contactless mark where the chip sits: a virtual card has no contacts to
-   show, and the radio symbol is what a card that is only tapped carries. */
-.card-contactless {
+/* The product name on the card face, in the brand face: the card itself
+   says which card it is. */
+.card-product {
   grid-area: 1 / 1;
-  align-self: center;
-  justify-self: start;
-  width: 11.8cqw;
-  height: 11.8cqw;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23d4a63a' stroke-width='2.1' stroke-linecap='round'%3E%3Cpath d='M9 10a9 9 0 0 1 0 14'/%3E%3Cpath d='M15 6.5a15 15 0 0 1 0 21'/%3E%3Cpath d='M21 3a21 21 0 0 1 0 28'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-  opacity: 0.85;
+  align-self: start;
+  justify-self: end;
+  font-family: "Loon8", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 4.8cqw;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--card-product-ink);
+  opacity: 0.92;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* "Business Earn" is the longer name, so it sits a touch smaller to keep the
+   same balance against the wordmark on the left. */
+.credit-card--business .card-product {
+  font-size: 4.2cqw;
 }
 
 .card-row {
@@ -678,6 +755,17 @@ h2.display {
 }
 
 /* ── Editorial grid ────────────────────────────────────────────────────── */
+
+/* The comparison section keeps Personal and Business apart: two personal
+   cards side by side, then a business group with its own heading. */
+.compare-groups {
+  display: grid;
+  gap: var(--gap-xl);
+}
+
+.compare-group {
+  min-width: 0;
+}
 
 .split {
   display: grid;

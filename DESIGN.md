@@ -24,7 +24,7 @@ One page, in eight parts:
 | Part | Job |
 |---|---|
 | Hero | the promise, in one sentence, over a live field |
-| The card | one plastic card, and as many virtual cards as the customer needs |
+| The card | the three cards grouped Personal (Earn, Equity) and Business (Business Earn), each named on its face, and as many virtual cards as the customer needs |
 | The limit | the whole sum, line by line, with real figures |
 | What backs it | the two collateral classes, as peers, with property counted as equity |
 | Paying it back | the sweep, and why the cash balance stops mattering |
@@ -161,13 +161,34 @@ nothing else, so shipping a body weight nothing asks for would be bytes nobody
 downloads. Subset to the characters a page can use - printable ASCII, the
 bullet that masks the card digits, and the two marks - it is 7.3 KB.
 
-### The card pair is two different numbers
+### The card trio carries its own names, split personal and business
 
-The page shows a plastic card and a virtual card together, and it must not
-imply they share a number. They do not: a virtual card is issued with its own
-number, and the customer may hold as many as they like.
+The page shows the three cards in the family in two groups: **Personal**
+(Earn, consumer debit, and Equity, home-equity credit) and **Business**
+(Business Earn, business debit). Each card is named on its face in the brand
+face at the top right. The names are the products the page sells, so the cards
+are not anonymous plastic: which card is which is written on the card, and
+which audience it serves is the group heading above it.
 
-There are two distinct things in the domain and the difference matters:
+The comparison section keeps the same split: a Personal group with the two
+personal cards side by side, then a Business group with Business Earn.
+
+Each card has its own deep jewel-tone face, sheen and product-name ink, while
+the wordmark stays brand gold on all three so they read as one family:
+
+| Card | Palette | Face | Sheen | Product ink |
+|---|---|---|---|---|
+| Earn | Champagne Noir | `#2a2112` to `#090a0d` | gold `#f2d16b` | `#f2d16b` |
+| Equity | Deep Emerald | `#0d2b21` to `#060c0b` | emerald `#35c98d` | `#8fe8c0` |
+| Business Earn | Midnight Cobalt | `#0e2138` to `#060a12` | cobalt `#5c9dff` | `#b8d6ff` |
+
+The palettes live in the card's own custom properties (`--card-face-top`,
+`--card-face-bottom`, `--card-sheen`, `--card-product-ink`, `--card-border`),
+so a variant overrides five slots and the base card CSS stays one block.
+
+The showcase also must not imply that every card shares a number. A virtual
+card is issued with its own number, and the customer may hold as many as they
+like. There are two distinct things in the domain and the difference matters:
 
 | | Number | How many |
 |---|---|---|
@@ -176,9 +197,10 @@ There are two distinct things in the domain and the difference matters:
 
 The page shows the second, because it is the one a customer can act on: a
 number for subscriptions, a number for a site they do not trust, a fresh number
-whenever they want one. The card art therefore carries two different masked
-numbers and the caption says so, because a pair of identical numbers would
-teach the reader the opposite of what the product does.
+whenever they want one. The card art therefore carries three different masked
+numbers, and the caption says a virtual card carries its own number too,
+because identical numbers would teach the reader the opposite of what the
+product does.
 
 ### The four marks
 
@@ -210,9 +232,9 @@ renders in a fallback face while a font arrives is a worse first impression than
 one that never asked for the download; the file is local, subset, and served
 from the site's own origin.
 
-The card is drawn in CSS: a 3D tilt on hover, a gold chip, the number masked
-until asked. It is not an image, so it stays sharp at any scale and costs no
-request.
+The card is drawn in CSS: a 3D tilt on hover, a gold chip, the product name in
+the brand face, the number masked until asked. It is not an image, so it stays
+sharp at any scale and costs no request.
 
 ## 5. Money and language
 

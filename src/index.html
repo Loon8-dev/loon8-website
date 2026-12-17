@@ -53,71 +53,109 @@
 
       <!-- ── The card ──────────────────────────────────────────────────── -->
       <section class="section" id="card" aria-labelledby="card-title">
-        <div class="wrap split">
-          <div data-reveal>
-            <span class="eyebrow">One account, many cards</span>
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Personal and business cards</span>
             <h2 class="display" id="card-title">
-              A plastic card, and as many virtual ones as you need.
+              Earn, Equity and Business Earn.
             </h2>
             <p class="lede" style="margin-top: var(--gap)">
-              The plastic is for the counter. A virtual card lives on your
-              phone and carries its own number, so you can make one for each
-              place you spend: one for subscriptions, one for a site you do
-              not fully trust, a fresh one whenever you want. Freeze any of
-              them in a moment; reveal a number only when you ask, and only to
-              yourself.
+              Personal cards are Earn, the consumer debit card on an account
+              kept near zero, and Equity, a credit line secured by a charge on
+              your home. The business card is Business Earn, the same
+              zero-balance account and card for a business. Each card carries
+              its own number, and you can add virtual cards whenever you need
+              one: one for subscriptions, one for a site you do not fully
+              trust, a fresh one as often as you like. Freeze any of them in a
+              moment; reveal a number only when you ask, and only to yourself.
             </p>
           </div>
           <div class="card-showcase" data-reveal>
-            <figure class="card-figure">
-              <div class="credit-card">
-                <img
-                  class="card-mark"
-                  src="/assets/logos/loon8.svg"
-                  alt=""
-                  width="180"
-                  height="100"
-                />
-                <div class="card-chip"></div>
-                <div class="card-row">
-                  <div>
-                    <div class="card-label">Card number</div>
-                    <div class="card-value">•••• •••• •••• 8842</div>
+            <div class="card-group">
+              <h3 class="card-group-title">Personal</h3>
+              <div class="card-group-grid">
+                <figure class="card-figure">
+                  <div class="credit-card credit-card--earn">
+                    <img
+                      class="card-mark"
+                      src="/assets/logos/loon8.svg"
+                      alt=""
+                      width="180"
+                      height="100"
+                    />
+                    <div class="card-product">Earn</div>
+                    <div class="card-chip"></div>
+                    <div class="card-row">
+                      <div>
+                        <div class="card-label">Card number</div>
+                        <div class="card-value">•••• •••• •••• 8842</div>
+                      </div>
+                      <div>
+                        <div class="card-label">Expires</div>
+                        <div class="card-value">12/30</div>
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <div class="card-label">Expires</div>
-                    <div class="card-value">12/30</div>
+                  <figcaption class="card-kind">Consumer debit</figcaption>
+                </figure>
+                <figure class="card-figure">
+                  <div class="credit-card credit-card--equity">
+                    <img
+                      class="card-mark"
+                      src="/assets/logos/loon8.svg"
+                      alt=""
+                      width="180"
+                      height="100"
+                    />
+                    <div class="card-product">Equity</div>
+                    <div class="card-chip"></div>
+                    <div class="card-row">
+                      <div>
+                        <div class="card-label">Card number</div>
+                        <div class="card-value">•••• •••• •••• 3197</div>
+                      </div>
+                      <div>
+                        <div class="card-label">Expires</div>
+                        <div class="card-value">12/30</div>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                  <figcaption class="card-kind">Home equity credit</figcaption>
+                </figure>
               </div>
-              <figcaption class="card-kind">Plastic</figcaption>
-            </figure>
-            <figure class="card-figure">
-              <div class="credit-card credit-card--virtual">
-                <img
-                  class="card-mark"
-                  src="/assets/logos/loon8.svg"
-                  alt=""
-                  width="180"
-                  height="100"
-                />
-                <div class="card-contactless"></div>
-                <div class="card-row">
-                  <div>
-                    <div class="card-label">Card number</div>
-                    <div class="card-value">•••• •••• •••• 3197</div>
+            </div>
+            <div class="card-group card-group--business">
+              <h3 class="card-group-title">Business</h3>
+              <div class="card-group-grid">
+                <figure class="card-figure">
+                  <div class="credit-card credit-card--business">
+                    <img
+                      class="card-mark"
+                      src="/assets/logos/loon8.svg"
+                      alt=""
+                      width="180"
+                      height="100"
+                    />
+                    <div class="card-product">Business Earn</div>
+                    <div class="card-chip"></div>
+                    <div class="card-row">
+                      <div>
+                        <div class="card-label">Card number</div>
+                        <div class="card-value">•••• •••• •••• 5531</div>
+                      </div>
+                      <div>
+                        <div class="card-label">Expires</div>
+                        <div class="card-value">12/30</div>
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <div class="card-label">Expires</div>
-                    <div class="card-value">12/30</div>
-                  </div>
-                </div>
+                  <figcaption class="card-kind">Business debit</figcaption>
+                </figure>
               </div>
-              <figcaption class="card-kind">Virtual</figcaption>
-            </figure>
+            </div>
             <p class="card-caption">
-              Two different numbers, ending 8842 and 3197, against one limit.
-              Neither is a copy of the other: a number you give to a site can
+              Three products, three cards, three numbers. A virtual card
+              carries its own number too, so a number you give to a site can
               be frozen, or thrown away, without touching the card in your
               wallet.
             </p>
@@ -236,6 +274,66 @@
             it is the reason a shock does not leave you borrowed against a
             number that has gone.
           </p>
+        </div>
+      </section>
+
+      <!-- ── Which card is for whom ────────────────────────────────────── -->
+      <section class="section" id="compare" aria-labelledby="compare-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Which card is for whom</span>
+            <h2 class="display" id="compare-title">
+              Personal or business, and what each card is for.
+            </h2>
+            <p class="lede" style="margin-top: var(--gap)">
+              Personal cards are Earn and Equity. The business card is
+              Business Earn. Earn and Business Earn spend your own money and
+              keep the account near zero; Equity borrows against your home.
+              They are different products, and none is a version of another.
+            </p>
+          </div>
+          <div class="compare-groups">
+            <div class="compare-group">
+              <h3 class="card-group-title">Personal</h3>
+              <div class="grid cols-2">
+                <article class="panel" data-reveal>
+                  <span class="num">Earn</span>
+                  <h3>The consumer debit card</h3>
+                  <p>
+                    An everyday account kept near zero and the debit card that
+                    spends from it. Your money stays invested and the account
+                    is topped up from your savings as you spend. Never a credit
+                    line, and no interest to pay.
+                  </p>
+                </article>
+                <article class="panel" data-reveal>
+                  <span class="num">Equity</span>
+                  <h3>The home-equity credit card</h3>
+                  <p>
+                    A credit line secured by a second charge on your home.
+                    What backs it is the equity - the value less the first
+                    mortgage and any charge already registered - never the
+                    house's price. A credit card, not a debit card.
+                  </p>
+                </article>
+              </div>
+            </div>
+            <div class="compare-group">
+              <h3 class="card-group-title">Business</h3>
+              <div class="grid">
+                <article class="panel" data-reveal>
+                  <span class="num">Business Earn</span>
+                  <h3>The business debit card</h3>
+                  <p>
+                    The same zero-balance account and its own debit card, for a
+                    business: the operating account stays near zero and its
+                    cash stays working. Not a corporate sweep account, and
+                    nothing moves that the business did not set up.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
