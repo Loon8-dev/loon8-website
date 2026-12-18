@@ -38,10 +38,28 @@ make install     # nothing to install; kept so every repository answers the same
 make build       # src/ -> dist/, prints the weight of each file
 make start       # serve dist/ on http://localhost:4321
 make lint        # the artifact checks, plus every in-page link must resolve
+make deploy      # publish dist/ to the bank's own host (see below)
 make clean
 ```
 
 `PORT=8080 make start` serves on another port.
+
+## Deploy
+
+The site is a customer site, not a documentation site: it is not published by
+the platform's `site` CI lane (that lane publishes to GitHub Pages, where the
+developer docs sites live). It has its own deploy target, and the host and the
+domain are deployment data, never repository artifacts:
+
+```
+make deploy LOON8_SITE_DOMAIN=bank.example.com LOON8_SITE_TARGET=user@host:/var/www/loon8
+```
+
+`LOON8_SITE_DOMAIN` is the site's own hostname (the certificate's name) and
+`LOON8_SITE_TARGET` is where `dist/` is published - a local directory, or an
+`user@host:/path` ssh target. The deploy builds, publishes, asserts the host's
+certificate names the domain, checks the plain-http redirect, and refuses a
+`site.json` in the published tree: this repository publishes no docs manifest.
 
 ## The checks
 
