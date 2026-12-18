@@ -19,34 +19,16 @@ this site is its own stack in its own repository.
 
 ## 2. Shape
 
-One page, in eight parts:
+One page, in six parts:
 
 | Part | Job |
 |---|---|
 | Hero | the promise, in one sentence, over a live field |
-| The card | the three cards grouped Personal (Earn, Equity) and Business (Business Earn), each named on its face, and as many virtual cards as the customer needs |
-| The limit | the whole sum, line by line, with real figures |
-| What backs it | the two collateral classes, as peers, with property counted as equity |
+| One section per card | Earn, Equity and Business Earn each get their own section: what it is, how it works and a plain answer per fact |
 | Paying it back | the sweep, and why the cash balance stops mattering |
-| One coffee | the whole product in five steps, for someone who has never borrowed |
 | Security | what is held, and the things that are never done |
+| The numbers | four statements at a glance |
 | Rates and help | the published schedule, and where to ask |
-
-### One coffee, told plainly
-
-The section exists for the reader who will not read a rate table. A $5 coffee
-is told as five steps - the tap, the assets untouched, a one-day loan, the
-limit dipping by exactly the price, and the repayment happening in the
-background - then one golden sentence: that five dollars never sat in a
-current account earning nothing.
-
-Plain language is a requirement, not a tone. "LTV", "tranche", "sweep" and
-"collateral" appear nowhere in it.
-
-Two honesty constraints hold it in place. The loan is one day, because the
-limit is a daily letter. The repayment is "in the background", never a stated
-schedule, because one run per line per day is what the ledger enforces and no
-scheduler fires it yet (BRD-17).
 
 ### Three products, and the promise belongs to one of them
 
@@ -72,17 +54,34 @@ Calling the whole page "the zero-balance card" mis-sold the Equity credit
 product as a debit account; the page now names the products Earn, Business
 Earn and Equity separately.
 
-### Both collateral classes are peers
+### Each card has its own section
 
-The authored policy lends more against property (0.75) than against
-securities (0.50), and caps the two together at 0.50 because they fall
-together in a shock. So neither class is the lesser one. The portfolio leads
-because it is the everyday case - no lien work, so a payment settles in a
-moment - and property is described as the larger source, arranged once.
+The page is the product family, card by card. It runs one section per card,
+in the same Personal (Earn, Equity) then Business (Business Earn) order,
+and the navigation and footer link to each one:
 
-This order is about how often each is used, never about which is better.
-Earlier copy put "your home" in the hero's first sentence and then argued
-the whole page as a portfolio product, which sold neither well.
+- **`#earn`** - the near-zero account, its debit card, the tap top-up from
+  the lowest-yielding place (one atomic batch), the arriving cash, and what
+  it is not. The card art sits beside the plain-language facts.
+- **`#equity`** - the second charge on the home, the cautious valuation
+  less the first mortgage and any prior charge, the daily fixed limit, and
+  what a fall in value does and does not do. A worked ladder (1,000,000
+  value, 750,000 lendable, 550,000 first mortgage, 200,000 limit) shows
+  the arithmetic.
+- **`#business-earn`** - the same account and card for a business, the
+  top-up from the business's own places, and the one difference: the
+  account holder is a business.
+
+The earlier front page also carried a showcase of the three cards, a worked
+limit section, a collateral-pairs section, a side-by-side comparison and a
+five-step coffee walkthrough. They restated what the product sections now
+say, so they are gone: a visitor reads each card once, in full.
+
+Facts are a definition list (`dt`/`dd`), one term and one plain answer per
+row, so the section reads as a spec sheet a visitor can scan. The copy is
+re-read from `design/lay-terms.md` (the design of record) and states only
+what the engine honours: the tap top-up with a full-cover rule, the
+registered second charge, and the daily fixed limit.
 
 ### Only what the engine can honour
 
@@ -163,15 +162,10 @@ bullet that masks the card digits, and the two marks - it is 7.3 KB.
 
 ### The card trio carries its own names, split personal and business
 
-The page shows the three cards in the family in two groups: **Personal**
-(Earn, consumer debit, and Equity, home-equity credit) and **Business**
-(Business Earn, business debit). Each card is named on its face in the brand
-face at the top right. The names are the products the page sells, so the cards
-are not anonymous plastic: which card is which is written on the card, and
-which audience it serves is the group heading above it.
-
-The comparison section keeps the same split: a Personal group with the two
-personal cards side by side, then a Business group with Business Earn.
+Each card is named on its face in the brand face at the top right. The names
+are the products the page sells, so the cards are not anonymous plastic:
+which card is which is written on the card, and the section heading above it
+says which audience it serves.
 
 Each card has its own face, sheen and ink: the personal cards are bright
 gradients, and the business card is silver. White ink on the saturated
@@ -194,21 +188,19 @@ The palettes live in the card's own custom properties (`--card-face-top`,
 stays one block. The silver card carries a dark wordmark and a silver chip,
 because gold on silver does not read and the card should look like one metal.
 
-The showcase also must not imply that every card shares a number. A virtual
-card is issued with its own number, and the customer may hold as many as they
-like. There are two distinct things in the domain and the difference matters:
+The page must not imply that every card shares a number. A virtual card is
+issued with its own number, and the customer may hold as many as they like.
+There are two distinct things in the domain and the difference matters:
 
 | | Number | How many |
 |---|---|---|
 | Digital twin | shares the physical card's number | at most one per physical card |
 | Virtual (standalone) card | its own number | as many as the customer asks for |
 
-The page shows the second, because it is the one a customer can act on: a
-number for subscriptions, a number for a site they do not trust, a fresh number
-whenever they want one. The card art therefore carries three different masked
-numbers, and the caption says a virtual card carries its own number too,
-because identical numbers would teach the reader the opposite of what the
-product does.
+The card sections show the second, because it is the one a customer can act
+on: a number for subscriptions, a number for a site they do not trust, a fresh
+number whenever they want one. The card art therefore carries different masked
+numbers, so nothing teaches the reader the opposite of what the product does.
 
 ### The four marks
 

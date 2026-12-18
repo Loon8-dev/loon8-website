@@ -19,9 +19,10 @@ Business Earn is the same zero-balance account and debit card for a business.
 Equity is a credit line against the equity in a home - value less the first
 mortgage, never the price. Cash held purely to be spent is the thing the
 zero-balance product removes, so the page leads there; Equity is introduced on
-its own terms, without the money-keeps-working promise. The showcase and the
-comparison section group the cards as Personal (Earn, Equity) and Business
-(Business Earn), each card named on its face in the brand face.
+its own terms, without the money-keeps-working promise. Each card has its own
+section (`#earn`, `#equity`, `#business-earn`): what the product is, how the
+tap or the limit works, and a short fact list. The rest of the page is paying
+the loan back, security, the numbers, rates and help.
 
 The hero carries a live background: a field of gold points drifting through a
 slow current, drawn with raw WebGL in `src/hero.js`. It is a decoration and

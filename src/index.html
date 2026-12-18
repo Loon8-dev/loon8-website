@@ -5,9 +5,10 @@
   SPDX-FileCopyrightText: Copyright Contributors to the Loon8
   SPDX-License-Identifier: Apache-2.0
 
-  The home page: the promise, the card, the limit, security, rates and help.
-  scripts/build.mjs wraps this body in src/layout.html. The markup is complete
-  on its own; the script at the end of the layout only adds motion.
+  The home page: the promise, the cards, repayment, security, the numbers,
+  rates and help. scripts/build.mjs wraps this body in src/layout.html. The
+  markup is complete on its own; the script at the end of the layout only
+  adds motion.
 -->
 <main id="main">
       <!-- ── The hero ──────────────────────────────────────────────────── -->
@@ -46,292 +47,319 @@
                 />
               </svg>
             </a>
-            <a class="btn btn-ghost" href="#how">See how the limit works</a>
+            <a class="btn btn-ghost" href="#equity">See how the limit works</a>
           </div>
         </div>
       </section>
 
-      <!-- ── The card ──────────────────────────────────────────────────── -->
-      <section class="section" id="card" aria-labelledby="card-title">
+      <!-- ── Earn ──────────────────────────────────────────────────────── -->
+      <section
+        class="section product-section"
+        id="earn"
+        aria-labelledby="earn-title"
+      >
         <div class="wrap">
           <div class="section-head" data-reveal>
-            <span class="eyebrow">Personal and business cards</span>
-            <h2 class="display" id="card-title">
-              Earn, Equity and Business Earn.
+            <span class="eyebrow">Personal - debit card</span>
+            <h2 class="display" id="earn-title">
+              Earn: your money keeps working, from a near-zero account.
             </h2>
             <p class="lede" style="margin-top: var(--gap)">
-              Personal cards are Earn, the consumer debit card on an account
-              kept near zero, and Equity, a credit line secured by a charge on
-              your home. The business card is Business Earn, the same
-              zero-balance account and card for a business. Each card carries
-              its own number, and you can add virtual cards whenever you need
-              one: one for subscriptions, one for a site you do not fully
-              trust, a fresh one as often as you like. Freeze any of them in a
-              moment; reveal a number only when you ask, and only to yourself.
+              An everyday consumer account kept near zero, carried by its own
+              debit card. A purchase is debited from the account and approved
+              on the spot, the way any debit card works. The account holds
+              only what the next purchases need, so the rest stays where it
+              earns.
             </p>
           </div>
-          <div class="card-showcase" data-reveal>
-            <div class="card-group">
-              <h3 class="card-group-title">Personal</h3>
-              <div class="card-group-grid">
-                <figure class="card-figure">
-                  <div class="credit-card credit-card--earn">
-                    <img
-                      class="card-mark"
-                      src="/assets/logos/loon8.svg"
-                      alt=""
-                      width="180"
-                      height="100"
-                    />
-                    <div class="card-product">Earn</div>
-                    <div class="card-chip"></div>
-                    <div class="card-row">
-                      <div>
-                        <div class="card-label">Card number</div>
-                        <div class="card-value">•••• •••• •••• 8842</div>
-                      </div>
-                      <div>
-                        <div class="card-label">Expires</div>
-                        <div class="card-value">12/30</div>
-                      </div>
-                    </div>
+          <div class="split">
+            <figure class="card-figure" data-reveal>
+              <div class="credit-card credit-card--earn">
+                <img
+                  class="card-mark"
+                  src="/assets/logos/loon8.svg"
+                  alt=""
+                  width="180"
+                  height="100"
+                />
+                <div class="card-product">Earn</div>
+                <div class="card-chip"></div>
+                <div class="card-row">
+                  <div>
+                    <div class="card-label">Card number</div>
+                    <div class="card-value">•••• •••• •••• 8842</div>
                   </div>
-                  <figcaption class="card-kind">Consumer debit</figcaption>
-                </figure>
-                <figure class="card-figure">
-                  <div class="credit-card credit-card--equity">
-                    <img
-                      class="card-mark"
-                      src="/assets/logos/loon8.svg"
-                      alt=""
-                      width="180"
-                      height="100"
-                    />
-                    <div class="card-product">Equity</div>
-                    <div class="card-chip"></div>
-                    <div class="card-row">
-                      <div>
-                        <div class="card-label">Card number</div>
-                        <div class="card-value">•••• •••• •••• 3197</div>
-                      </div>
-                      <div>
-                        <div class="card-label">Expires</div>
-                        <div class="card-value">12/30</div>
-                      </div>
-                    </div>
+                  <div>
+                    <div class="card-label">Expires</div>
+                    <div class="card-value">12/30</div>
                   </div>
-                  <figcaption class="card-kind">Home equity credit</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="card-group card-group--business">
-              <h3 class="card-group-title">Business</h3>
-              <div class="card-group-grid">
-                <figure class="card-figure">
-                  <div class="credit-card credit-card--business">
-                    <img
-                      class="card-mark"
-                      src="/assets/logos/loon8.svg"
-                      alt=""
-                      width="180"
-                      height="100"
-                    />
-                    <div class="card-product">Business Earn</div>
-                    <div class="card-chip"></div>
-                    <div class="card-row">
-                      <div>
-                        <div class="card-label">Card number</div>
-                        <div class="card-value">•••• •••• •••• 5531</div>
-                      </div>
-                      <div>
-                        <div class="card-label">Expires</div>
-                        <div class="card-value">12/30</div>
-                      </div>
-                    </div>
-                  </div>
-                  <figcaption class="card-kind">Business debit</figcaption>
-                </figure>
-              </div>
-            </div>
-            <p class="card-caption">
-              Three products, three cards, three numbers. A virtual card
-              carries its own number too, so a number you give to a site can
-              be frozen, or thrown away, without touching the card in your
-              wallet.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── How the limit works ────────────────────────────────────────── -->
-      <section class="section" id="how" aria-labelledby="how-title">
-        <div class="wrap">
-          <div class="section-head" data-reveal>
-            <span class="eyebrow">Three cards, three jobs</span>
-            <h2 class="display" id="how-title">
-              Your money keeps working. You spend against it.
-            </h2>
-            <p class="lede" style="margin-top: var(--gap)">
-              Cash parked in a current account earns nothing, so keep it
-              invested instead. That is Earn: a consumer account kept near
-              zero, carried by its own debit card. Spend, and the account is
-              topped back up from your savings while everything stays
-              invested. Business Earn is the same account for a business: a
-              business account kept near zero, also carried by its own debit
-              card. Equity is the credit product: a credit line secured by a
-              charge on your home.
-            </p>
-          </div>
-
-          <div class="split reverse">
-            <div class="ladder" data-reveal>
-              <div class="ladder-row">
-                <div class="ladder-key">
-                  Counted
-                  <small>Value of the assets that back your card</small>
                 </div>
-                <div class="ladder-value">25,000.00</div>
               </div>
-              <div class="ladder-row">
-                <div class="ladder-key">
-                  Lendable
-                  <small>A share of that value, set by the product</small>
-                </div>
-                <div class="ladder-value">12,500.00</div>
-              </div>
-              <div class="ladder-row">
-                <div class="ladder-key">
-                  Limit
-                  <small>What your card may draw, today</small>
-                </div>
-                <div class="ladder-value">12,500.00</div>
-              </div>
-              <div class="ladder-row">
-                <div class="ladder-key">
-                  Available
-                  <small>Limit, less what is spent and what is pending</small>
-                </div>
-                <div class="ladder-value">11,940.00</div>
-              </div>
-            </div>
+              <figcaption class="card-kind">Consumer active debit</figcaption>
+            </figure>
             <div data-reveal>
               <h3 class="display" style="font-size: var(--step-2)">
-                A stale price counts for nothing.
+                A short balance is topped up at the tap.
               </h3>
               <p class="lede" style="margin-top: var(--gap)">
-                If a price we rely on is out of date, it contributes zero to
-                your limit rather than its last known value. The limit is fixed
-                for the day once it is worked out, so it does not flicker while
-                the market moves. It moves tomorrow, deliberately.
+                When the account cannot cover a purchase, the tap tops it up
+                from your own places - the lowest-yielding first, so the
+                best-yielding money stays invested - and then posts the
+                purchase. The top-up and the debit are one batch: both land,
+                or neither does. Nothing is sold at the checkout.
               </p>
+              <dl class="product-facts">
+                <div class="product-fact">
+                  <dt>Account</dt>
+                  <dd>An everyday consumer account, kept near zero.</dd>
+                </div>
+                <div class="product-fact">
+                  <dt>Card</dt>
+                  <dd>
+                    Its own debit card on that account. A purchase is debited
+                    and approved on the spot.
+                  </dd>
+                </div>
+                <div class="product-fact">
+                  <dt>Short balance</dt>
+                  <dd>
+                    The tap tops it up from the lowest-yielding place, then
+                    posts the purchase. If your own places cannot cover it in
+                    full, the purchase declines and the account is never
+                    debited.
+                  </dd>
+                </div>
+                <div class="product-fact">
+                  <dt>Spare cash</dt>
+                  <dd>
+                    Dividends, a linked account or part of a paycheque settle
+                    what the card has drawn.
+                  </dd>
+                </div>
+                <div class="product-fact">
+                  <dt>Not</dt>
+                  <dd>
+                    A credit line, a margin account, or automatic liquidation
+                    at the till.
+                  </dd>
+                </div>
+              </dl>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ── What backs the card ───────────────────────────────────────── -->
-      <section class="section" id="backing" aria-labelledby="backing-title">
+      <!-- ── Equity ────────────────────────────────────────────────────── -->
+      <section
+        class="section product-section"
+        id="equity"
+        aria-labelledby="equity-title"
+      >
         <div class="wrap">
           <div class="section-head" data-reveal>
-            <span class="eyebrow">What can back your card</span>
-            <h2 class="display" id="backing-title">
-              Two things you already own, and neither is sold.
+            <span class="eyebrow">Personal - credit card</span>
+            <h2 class="display" id="equity-title">
+              Equity: your home's equity, without breaking your mortgage.
             </h2>
             <p class="lede" style="margin-top: var(--gap)">
-              A portfolio is the everyday case: it needs no lien work, so a
-              small payment settles from it in a moment. A property is the
-              larger case, arranged once and then available. A card can draw on
-              one or both, and both are counted on the same limit.
+              A revolving credit line secured by a second charge on your
+              home, drawn through a credit card. The card sits behind the
+              existing mortgage as a second, registered charge; the first
+              mortgage is untouched and the existing mortgage never moves.
             </p>
           </div>
-          <div class="grid cols-2">
-            <article class="panel" data-reveal>
-              <span class="num">Portfolio</span>
-              <h3>The everyday source</h3>
-              <p>
-                Funds and holdings you already own. Nothing is liquidated at
-                the checkout and nothing changes about what you invest in, so
-                the position keeps earning while it backs the card.
+          <div class="split">
+            <div data-reveal>
+              <h3 class="display" style="font-size: var(--step-2)">
+                What backs the card is the equity, never the house's price.
+              </h3>
+              <p class="lede" style="margin-top: var(--gap)">
+                The limit comes from an independent valuation of the property,
+                taken at the cautious end of the range, minus everything
+                already secured against it. The limit is fixed for the day
+                once it is worked out; a price we cannot confirm today
+                contributes zero rather than its last known value.
               </p>
-            </article>
-            <article class="panel" data-reveal>
-              <span class="num">Property</span>
-              <h3>The larger source</h3>
-              <p>
-                Equity in a home you own, held as a registered charge arranged
-                once rather than valued at every payment. What backs the card
-                is the equity - the value less the first mortgage and any
-                charge already registered - never the house's price. It takes
-                longer to set up because it is secured properly; once it is in
-                place, the card behaves the same way.
-              </p>
-            </article>
+              <dl class="product-facts">
+                <div class="product-fact">
+                  <dt>Backed by</dt>
+                  <dd>
+                    The equity in a home you own: value less the first
+                    mortgage and any charge already registered.
+                  </dd>
+                </div>
+                <div class="product-fact">
+                  <dt>Card</dt>
+                  <dd>
+                    A credit card drawing on the line. Not a debit card: it
+                    earns no return and makes no money-keeps-working promise.
+                  </dd>
+                </div>
+                <div class="product-fact">
+                  <dt>Large purchases</dt>
+                  <dd>
+                    A deliberate borrowing decision, backed by a registered
+                    charge and a cautious valuation.
+                  </dd>
+                </div>
+                <div class="product-fact">
+                  <dt>If values fall</dt>
+                  <dd>
+                    The next day's limit is lower; you do not owe the
+                    difference, and you are not asked to top anything up.
+                  </dd>
+                </div>
+                <div class="product-fact">
+                  <dt>Not</dt>
+                  <dd>A debit account, and not the price of the house.</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="product-visual">
+              <figure class="card-figure" data-reveal>
+                <div class="credit-card credit-card--equity">
+                  <img
+                    class="card-mark"
+                    src="/assets/logos/loon8.svg"
+                    alt=""
+                    width="180"
+                    height="100"
+                  />
+                  <div class="card-product">Equity</div>
+                  <div class="card-chip"></div>
+                  <div class="card-row">
+                    <div>
+                      <div class="card-label">Card number</div>
+                      <div class="card-value">•••• •••• •••• 3197</div>
+                    </div>
+                    <div>
+                      <div class="card-label">Expires</div>
+                      <div class="card-value">12/30</div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="card-kind">Home equity credit</figcaption>
+              </figure>
+              <div class="ladder" data-reveal>
+                <div class="ladder-row">
+                  <div class="ladder-key">
+                    Value counted
+                    <small>
+                      Home value at the cautious end of the appraisal
+                    </small>
+                  </div>
+                  <div class="ladder-value">1,000,000.00</div>
+                </div>
+                <div class="ladder-row">
+                  <div class="ladder-key">
+                    Lendable
+                    <small>A share of the value the policy allows</small>
+                  </div>
+                  <div class="ladder-value">750,000.00</div>
+                </div>
+                <div class="ladder-row">
+                  <div class="ladder-key">
+                    Less the first mortgage
+                    <small>Any charge already registered is deducted too</small>
+                  </div>
+                  <div class="ladder-value">550,000.00</div>
+                </div>
+                <div class="ladder-row">
+                  <div class="ladder-key">
+                    Your limit today
+                    <small>What the card may draw, today</small>
+                  </div>
+                  <div class="ladder-value">200,000.00</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <p class="doc-note" style="margin-top: var(--gap-lg); max-width: 68ch" data-reveal>
-            When you hold both, they are not simply added together. Property
-            and investments tend to fall at the same time, so the combined
-            ceiling is lower than the sum of the two. That is not a penalty:
-            it is the reason a shock does not leave you borrowed against a
-            number that has gone.
-          </p>
         </div>
       </section>
 
-      <!-- ── Which card is for whom ────────────────────────────────────── -->
-      <section class="section" id="compare" aria-labelledby="compare-title">
+      <!-- ── Business Earn ─────────────────────────────────────────────── -->
+      <section
+        class="section product-section"
+        id="business-earn"
+        aria-labelledby="business-earn-title"
+      >
         <div class="wrap">
           <div class="section-head" data-reveal>
-            <span class="eyebrow">Which card is for whom</span>
-            <h2 class="display" id="compare-title">
-              Personal or business, and what each card is for.
+            <span class="eyebrow">Business - debit card</span>
+            <h2 class="display" id="business-earn-title">
+              Business Earn: the same zero-balance account, for a business.
             </h2>
             <p class="lede" style="margin-top: var(--gap)">
-              Personal cards are Earn and Equity. The business card is
-              Business Earn. Earn and Business Earn spend your own money and
-              keep the account near zero; Equity borrows against your home.
-              They are different products, and none is a version of another.
+              A business account kept near zero, carried by its own debit
+              card. The business's operating cash stays working instead of
+              sitting idle; a purchase is debited from the account and
+              approved on the spot.
             </p>
           </div>
-          <div class="compare-groups">
-            <div class="compare-group">
-              <h3 class="card-group-title">Personal</h3>
-              <div class="grid cols-2">
-                <article class="panel" data-reveal>
-                  <span class="num">Earn</span>
-                  <h3>The consumer debit card</h3>
-                  <p>
-                    An everyday account kept near zero and the debit card that
-                    spends from it. Your money stays invested and the account
-                    is topped up from your savings as you spend. Never a credit
-                    line, and no interest to pay.
-                  </p>
-                </article>
-                <article class="panel" data-reveal>
-                  <span class="num">Equity</span>
-                  <h3>The home-equity credit card</h3>
-                  <p>
-                    A credit line secured by a second charge on your home.
-                    What backs it is the equity - the value less the first
-                    mortgage and any charge already registered - never the
-                    house's price. A credit card, not a debit card.
-                  </p>
-                </article>
+          <div class="split">
+            <figure class="card-figure" data-reveal>
+              <div class="credit-card credit-card--business">
+                <img
+                  class="card-mark"
+                  src="/assets/logos/loon8.svg"
+                  alt=""
+                  width="180"
+                  height="100"
+                />
+                <div class="card-product">Business Earn</div>
+                <div class="card-chip"></div>
+                <div class="card-row">
+                  <div>
+                    <div class="card-label">Card number</div>
+                    <div class="card-value">•••• •••• •••• 5531</div>
+                  </div>
+                  <div>
+                    <div class="card-label">Expires</div>
+                    <div class="card-value">12/30</div>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="compare-group">
-              <h3 class="card-group-title">Business</h3>
-              <div class="grid">
-                <article class="panel" data-reveal>
-                  <span class="num">Business Earn</span>
-                  <h3>The business debit card</h3>
-                  <p>
-                    The same zero-balance account and its own debit card, for a
-                    business: the operating account stays near zero and its
-                    cash stays working. Not a corporate sweep account, and
-                    nothing moves that the business did not set up.
-                  </p>
-                </article>
-              </div>
+              <figcaption class="card-kind">Business active debit</figcaption>
+            </figure>
+            <div data-reveal>
+              <h3 class="display" style="font-size: var(--step-2)">
+                The same idea as Earn, for a business account.
+              </h3>
+              <p class="lede" style="margin-top: var(--gap)">
+                When the account cannot cover a purchase, the tap tops it up
+                from the business's own places - the lowest-yielding first -
+                and posts the purchase. The top-up and the debit are one
+                batch. It is not a corporate sweep account: the business is
+                the account holder, and nothing moves that the business did
+                not set up.
+              </p>
+              <dl class="product-facts">
+                <div class="product-fact">
+                  <dt>Account</dt>
+                  <dd>A business account kept near zero.</dd>
+                </div>
+                <div class="product-fact">
+                  <dt>Card</dt>
+                  <dd>Its own debit card on that account.</dd>
+                </div>
+                <div class="product-fact">
+                  <dt>Source of funds</dt>
+                  <dd>The business's own cash, as it is spent.</dd>
+                </div>
+                <div class="product-fact">
+                  <dt>Short balance</dt>
+                  <dd>
+                    The tap tops it up from the business's lowest-yielding
+                    place, then posts the purchase. If the business's places
+                    cannot cover it in full, the purchase declines and the
+                    account is never debited.
+                  </dd>
+                </div>
+                <div class="product-fact">
+                  <dt>Difference from Earn</dt>
+                  <dd>The account holder is a business, nothing else.</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </div>
@@ -368,78 +396,6 @@
               amount you have invested stays whole.
             </p>
           </div>
-        </div>
-      </section>
-
-      <!-- ── One coffee, step by step ──────────────────────────────────── -->
-      <section class="section" id="coffee" aria-labelledby="coffee-title">
-        <div class="wrap">
-          <div class="section-head" data-reveal>
-            <span class="eyebrow">What actually happens</span>
-            <h2 class="display" id="coffee-title">
-              You buy a coffee. Here is everything that happens.
-            </h2>
-            <p class="lede" style="margin-top: var(--gap)">
-              No jargon, and nothing left out. Five things happen, in this
-              order, for a five-dollar coffee.
-            </p>
-          </div>
-
-          <ol class="steps">
-            <li class="step" data-reveal>
-              <span class="step-n">1</span>
-              <div>
-                <h3>You tap. It is $5.00.</h3>
-                <p>An ordinary purchase, at an ordinary till.</p>
-              </div>
-            </li>
-            <li class="step" data-reveal>
-              <span class="step-n">2</span>
-              <div>
-                <h3>Nothing of yours is sold.</h3>
-                <p>
-                  Your $5,000 stays invested, exactly where it was, and keeps
-                  earning. Not a single share is touched to pay for a coffee.
-                </p>
-              </div>
-            </li>
-            <li class="step" data-reveal>
-              <span class="step-n">3</span>
-              <div>
-                <h3>You are lent $5.00 for the day.</h3>
-                <p>
-                  A small loan, secured by what you already own. Your assets
-                  are the security, not the payment.
-                </p>
-              </div>
-            </li>
-            <li class="step" data-reveal>
-              <span class="step-n">4</span>
-              <div>
-                <h3>Your limit dips by five dollars.</h3>
-                <p>
-                  From $2,500 to $2,495. That is the entire cost of the tap:
-                  five dollars of room, back the moment the loan clears.
-                </p>
-              </div>
-            </li>
-            <li class="step" data-reveal>
-              <span class="step-n">5</span>
-              <div>
-                <h3>It is paid back in the background.</h3>
-                <p>
-                  You do nothing. As money arrives, a dividend or part of a
-                  paycheque, it goes toward the loan and your limit comes back
-                  up on its own.
-                </p>
-              </div>
-            </li>
-          </ol>
-
-          <p class="step-punch" data-reveal>
-            That five dollars never sat in a current account earning nothing.
-            It spent the whole time invested.
-          </p>
         </div>
       </section>
 

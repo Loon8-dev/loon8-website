@@ -463,72 +463,8 @@ h2.display {
 
 /* ── The card ──────────────────────────────────────────────────────────── */
 
-/* Three objects in two groups: Personal (Earn, Equity) and Business
-   (Business Earn). Each card is a figure with its own label, because the
-   card face says which product it is and the caption says what it does. */
-.card-showcase {
-  position: relative;
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: var(--gap-lg);
-  align-items: start;
-  padding-block: var(--gap) var(--gap-lg);
-  perspective: 1200px;
-}
-
-.card-group {
-  min-width: 0;
-}
-
-.card-group--business {
-  border-left: 1px solid var(--line);
-  padding-left: var(--gap-lg);
-}
-
-.card-group-title {
-  font-size: var(--step--1);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: var(--gap);
-  font-weight: 600;
-}
-
-.card-group-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--gap);
-  align-items: start;
-}
-
-/* A single card in a group is centred in its half so the two halves read as
-   peer groups rather than one wide row and one lone card. */
-.card-group--business .card-group-grid {
-  grid-template-columns: 1fr;
-}
-
-/* Below a desktop split three cards are unreadable: the card's own details
-   cannot shrink past the point where the labels collide, so the groups stack
-   and the cards inside them stack too. The order stays Personal (Earn,
-   Equity) then Business (Business Earn) - the product names are what identify
-   them, not the side they sit on. */
-@media (max-width: 960px) {
-  .card-showcase {
-    grid-template-columns: 1fr;
-    max-width: 340px;
-    margin-inline: auto;
-  }
-  .card-group--business {
-    border-left: 0;
-    padding-left: 0;
-    border-top: 1px solid var(--line);
-    padding-top: var(--gap-lg);
-  }
-  .card-group-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* A card is a figure with its own label, because the card face says which
+   product it is and the caption says what it does. */
 .card-figure {
   /* The card scales against this box, not against itself: a container cannot
      resolve its own cqw padding against its own size. */
@@ -547,16 +483,6 @@ h2.display {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-dim);
-}
-
-.card-caption {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: var(--step--1);
-  color: var(--text-dim);
-  text-align: center;
-  max-width: 46ch;
-  justify-self: center;
 }
 
 .credit-card {
@@ -614,10 +540,11 @@ h2.display {
   overflow: hidden;
 }
 
-/* The three cards fan from the centre: Earn leans in from the left, Business
-   Earn faces straight on, Equity leans in from the right. Each card also
-   has its own palette: Electric Violet to Cyan Blue for Earn, Sunset Coral
-   to Warm Magenta for Equity and Brushed Silver for Business Earn. */
+/* Each card fans a little from the centre: Earn leans in from the left,
+   Equity leans in from the right, and Business Earn faces straight on. Each
+   card also has its own palette: Electric Violet to Cyan Blue for Earn,
+   Sunset Coral to Warm Magenta for Equity and Brushed Silver for Business
+   Earn. */
 .credit-card--earn {
   transform: rotateX(8deg) rotateY(-14deg);
 }
@@ -796,18 +723,76 @@ h2.display {
   white-space: nowrap;
 }
 
-/* ── Editorial grid ────────────────────────────────────────────────────── */
-
-/* The comparison section keeps Personal and Business apart: two personal
-   cards side by side, then a business group with its own heading. */
-.compare-groups {
-  display: grid;
-  gap: var(--gap-xl);
+/* ── A card's own section ────────────────────────────────────────────────
+   Each product has a section of its own, so a visitor reads one card's
+   whole story at once. The card art sits beside the facts, which are a
+   definition list: one term and one plain answer per row. */
+.product-section {
+  border-top: 1px solid var(--line);
 }
 
-.compare-group {
+/* A product's split starts at the top on both sides: the card or fact list
+   should line up with the text beside it rather than float to its middle. */
+.product-section .split {
+  align-items: start;
+}
+
+.product-section .card-figure {
+  justify-self: center;
+}
+
+/* The visual side of a product section: the card, and where there is one, its
+   worked ladder stacked beneath it. */
+.product-visual {
+  display: grid;
+  gap: var(--gap-lg);
+  justify-items: center;
   min-width: 0;
 }
+
+.product-visual .ladder {
+  width: 100%;
+}
+
+.product-facts {
+  margin: var(--gap) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.product-fact {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.4fr) 1fr;
+  gap: var(--gap);
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.product-fact dt {
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.product-fact dd {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+
+@media (max-width: 520px) {
+  .product-fact {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+/* ── Editorial grid ────────────────────────────────────────────────────── */
 
 .split {
   display: grid;
@@ -819,9 +804,6 @@ h2.display {
   .split {
     grid-template-columns: 1.05fr 0.95fr;
     gap: var(--gap-xl);
-  }
-  .split.reverse > :first-child {
-    order: 2;
   }
 }
 
@@ -1016,74 +998,6 @@ h2.display {
   letter-spacing: -0.04em;
   line-height: 1;
   margin-bottom: var(--gap);
-}
-
-/* ── The five steps ────────────────────────────────────────────────────────
-   One purchase told as a sequence. The number is a fixed column so the eye
-   follows the order, and every step is the same size: a step is not less
-   important because it is last. */
-
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0;
-  max-width: 78ch;
-}
-
-.step {
-  display: grid;
-  grid-template-columns: 2.6rem 1fr;
-  gap: var(--gap);
-  padding-block: var(--gap-lg);
-  border-top: 1px solid var(--line);
-}
-
-.step:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.step-n {
-  display: grid;
-  place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 50%;
-  border: 1px solid var(--line-bright);
-  color: var(--gold-bright);
-  font-size: var(--step--1);
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.step h3 {
-  font-size: var(--step-1);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  font-weight: 620;
-  margin-bottom: 0.45rem;
-}
-
-.step p {
-  color: var(--text-soft);
-  line-height: 1.65;
-  max-width: 60ch;
-}
-
-/* The sentence the section exists for. */
-.step-punch {
-  max-width: 40ch;
-  margin-top: var(--gap-xl);
-  font-size: var(--step-3);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  font-weight: 620;
-  background: linear-gradient(120deg, var(--gold-bright), var(--gold) 65%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
