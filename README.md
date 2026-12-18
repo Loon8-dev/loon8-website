@@ -91,8 +91,12 @@ The published tree carries what Pages needs:
 
 Deployment data is read from the same environment as a local build:
 `LOON8_APP_URL`, `LOON8_MARKETS`, `LOON8_MARKET`, `LOON8_APP_STORE_URL`.
-In the workflow they are optional repository variables: unset, the build warns
-and still publishes (the tagline is empty and no market page is built).
+In the workflow they are repository variables. `LOON8_MARKETS` (and
+`LOON8_MARKET` when there is more than one record) is **required**: the hero
+and closer taglines and the market pages come from that data, and `make lint`
+fails when the built hero tagline is empty. `LOON8_APP_URL` and
+`LOON8_APP_STORE_URL` remain optional - unset, the handoff links stay local
+and no store link renders.
 
 ## The checks
 

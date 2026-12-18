@@ -272,6 +272,16 @@ if (!hasDist) {
   // An `<img>` needs either alt text or an explicit empty alt. A missing alt
   // attribute makes a screen reader read the file name.
 
+  // The hero and closer taglines are market data. A build without the market
+  // records renders an empty h1 on the first screen; that is a broken page,
+  // not a legitimate build, so it fails the check.
+  const homeHtml = readFileSync(join(distRoot, 'index.html'), 'utf8');
+  if (/<h1[^>]*class="hero-tagline"[^>]*>\s*<\/h1>/.test(homeHtml)) {
+    problems.push(
+      'index.html: the hero tagline is empty - set LOON8_MARKETS with a tagline for the default market',
+    );
+  }
+
   // The generated market pages are built pages too: check them exactly as a
   // source page (one h1, one main, assets present). The 404 page and the
   // Pages marker are required of the published tree.

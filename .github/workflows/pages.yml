@@ -13,8 +13,9 @@
 # A project site is served from /<repo>/, so the build receives its base path
 # from the repository name (or the environment override when the Pages site
 # is configured for a custom domain, where LOON8_BASE_PATH is "/"). The
-# customer app origin and the market records are optional here: without
-# them the build warns and the site still publishes.
+# market records (LOON8_MARKETS, LOON8_MARKET) are required: the hero tagline
+# and the market pages come from them, and the check fails on an empty
+# tagline. LOON8_APP_URL and LOON8_APP_STORE_URL stay optional.
 
 name: pages
 
@@ -60,6 +61,7 @@ jobs:
         env:
           LOON8_BASE_PATH: ${{ vars.LOON8_BASE_PATH || format('/{0}', github.event.repository.name) }}
           LOON8_MARKETS: ${{ vars.LOON8_MARKETS }}
+          LOON8_MARKET: ${{ vars.LOON8_MARKET }}
         run: npm run lint
 
       - name: Upload Pages artifact
