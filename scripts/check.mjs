@@ -137,6 +137,31 @@ for (const file of [...PAGES.keys(), 'layout.html']) {
 
 for (const problem of linkProblems) problems.push(problem);
 
+// ── The two actions reach the app, and the legal pages exist (TST-5) ─────
+// The site sells one thing and offers one way in:
+//
+//   * "Open an account" and "Sign in" are the handoff actions. They are the
+//     ONLY routes that leave this site, and both must be present in the home
+//     page markup so the build has something to rewrite to the app origin.
+//   * The three legal pages (terms, privacy, disclosures) are produced by the
+//     build and reachable from the footer of every page.
+const indexHtml = readFileSync(join(srcRoot, 'index.html'), 'utf8');
+for (const route of HANDOFF) {
+  if (!indexHtml.includes(`href="${route}"`)) {
+    problems.push(`index.html: the handoff action "${route}" is missing`);
+  }
+}
+for (const [srcFile, out] of PAGES) {
+  if (!existsSync(join(srcRoot, srcFile))) {
+    problems.push(`legal pages: src/${srcFile} is missing (it builds ${out})`);
+  }
+  // Every page the footer links to must be one this build produces.
+  const route = `/${out.replace(/\.html$/, '')}`;
+  if (!ROUTES.has(route) && route !== '/index') {
+    problems.push(`legal pages: /${out.replace(/\.html$/, '')} is linked but no route exists for it`);
+  }
+}
+
 // ── Accessibility and weight, on the built site ──────────────────────────
 // The shipping gate, run against `dist/` because that is what a visitor
 // receives. It asserts the things a site can quietly get wrong: contrast
@@ -225,6 +250,22 @@ if (!hasDist) {
     const h1 = levels.filter((l) => l === 1).length;
     if (h1 !== 1) problems.push(`${out}: has ${h1} h1 elements, expected exactly 1`);
     if (!/<html lang="[a-z-]+"/.test(html)) problems.push(`${out}: <html> has no lang`);
+
+    // No page shows a broken asset (TST-5): every local `src=`/`href=` that
+    // names a built asset must exist under dist/. A link to an absolute URL
+    // (the app handoff, an external page) leaves the site and is not checked.
+    for (const m of html.matchAll(/\b(?:src|href)="(\/[^"]+\.[a-z0-9]+)"/gi)) {
+      const asset = m[1];
+      if (!existsSync(join(distRoot, asset))) {
+        problems.push(`${out}: broken asset "${asset}" (not in dist/)`);
+      }
+    }
+    // The stylesheet and scripts the layout links must exist too.
+    for (const m of html.matchAll(/\b(?:src|href)="(\/assets\/[^"]+)"/gi)) {
+      if (!existsSync(join(distRoot, m[1]))) {
+        problems.push(`${out}: broken asset "${m[1]}" (not in dist/)`);
+      }
+    }
     if ((html.match(/<main\b/g) || []).length !== 1) {
       problems.push(`${out}: has ${(html.match(/<main\b/g) || []).length} main elements, expected 1`);
     }
