@@ -17,15 +17,28 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { loadMarkets, defaultMarket, appStoreUrl } from './markets.mjs';
+import { loadBasePath, withBase } from './base.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const src = join(root, 'src');
 const dist = join(root, 'dist');
 
+// The site is served under this prefix: empty at the root or on a custom
+// domain, `/repo` on a GitHub Pages project site. Every page is rewritten
+// through it as it is written, so the authored files carry `/` paths and
+// the deployed pages point at wherever the site really lives.
+const base = loadBasePath();
+
 function fail(message) {
   console.error(`build: ${message}`);
   process.exit(1);
+}
+
+/** Write one built page, with every root-relative URL under the base path. */
+function writePage(path, html) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, withBase(html, base));
 }
 
 // ── Clean ──────────────────────────────────────────────────────────────────
@@ -59,12 +72,15 @@ for (const name of [...fontFiles, 'OFL.txt']) {
 }
 
 // ── The logos ─────────────────────────────────────────────────────────────
-// Four masters, each with one job, so a page never scales a mark up from a
+// Three masters, each with one job, so a page never scales a mark up from a
 // size it was not drawn for:
 //
-//   loon8-logo-small.svg        the coin alone, 100x100   -> favicon only
-//   loon8-logo.svg              the wordmark, 180x100     -> navigation, footer
-//   loon8-logo-big.svg          the full coin, 240x240    -> the hero and the close
+//   src/logos/loon8-logo-small.svg   the coin alone, 100x100  -> favicon
+//   src/logos/loon8-logo.svg         the wordmark, 180x100    -> navigation, footer
+//   src/logos/loon8-logo-big.svg     the full coin, 240x240   -> the hero and the close
+//
+// The masters live in this repository so a standalone checkout (GitHub Pages
+// builds the repository on its own) carries every input the build needs.
 //
 // loon8-logo-big-tagline.svg is deliberately NOT shipped. Its tagline is
 // outline paths with the wording only in `aria-label`, so the brand line
@@ -79,7 +95,7 @@ for (const name of [...fontFiles, 'OFL.txt']) {
 // substitution: they are the illustrated emblems, used where the coin is
 // the subject rather than a marker. No master is ever modified.
 
-const logoDir = join(root, '..', 'logo');
+const logoDir = join(src, 'logos');
 const BRAND_GOLD = '#d4a63a';
 
 /** Master file, shipped name, and whether it is drawn in currentColor. */
@@ -104,6 +120,11 @@ for (const name of ['styles.css', 'hero.js', 'site.js']) {
   if (!existsSync(from)) fail(`missing ${name}`);
   cpSync(from, join(dist, 'assets', name));
 }
+
+// GitHub Pages runs the published tree through Jekyll unless told not to;
+// `.nojekyll` is the switch, and it also serves files and directories whose
+// names start with an underscore.
+writeFileSync(join(dist, '.nojekyll'), '');
 
 // ── The pages ─────────────────────────────────────────────────────────────
 // Every page supplies its own <main> and a title; the layout supplies the
@@ -196,21 +217,21 @@ const meta = {
     description:
       'The terms that apply to a Loon8 account and card: what the limit is, what backs it, how a payment is authorised, and how either side ends the agreement.',
     depth: 1,
-    out: 'legal/terms.html',
+    out: 'legal/terms/index.html',
   },
   'legal-privacy.html': {
     title: 'Privacy - Loon8',
     description:
       'What Loon8 collects, why, how long it is kept, and what is never done with it. This site itself sets no cookie and makes no third-party request.',
     depth: 1,
-    out: 'legal/privacy.html',
+    out: 'legal/privacy/index.html',
   },
   'legal-disclosures.html': {
     title: 'Disclosures - Loon8',
     description:
       'The disclosures that apply to a Loon8 card: the lender, the fact that assets are read and never taken into custody, and the risk a fall in value carries.',
     depth: 1,
-    out: 'legal/disclosures.html',
+    out: 'legal/disclosures/index.html',
   },
 };
 
@@ -233,10 +254,8 @@ if (!homeMarket) {
 
 for (const [file, info] of Object.entries(meta)) {
   const body = readFileSync(join(src, file), 'utf8');
-  const out = join(dist, info.out);
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(
-    out,
+  writePage(
+    join(dist, info.out),
     handoffs(page({ body, ...info, tagline: homeTagline })),
   );
 }
@@ -288,9 +307,8 @@ function escapeHtml(value) {
 }
 
 for (const market of markets) {
-  const outPath = join(dist, 'markets', `${market.code}.html`);
-  mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, marketPage(market));
+  const outPath = join(dist, 'markets', market.code, 'index.html');
+  writePage(outPath, marketPage(market));
 }
 if (markets.length > 0) {
   console.log(
@@ -324,8 +342,7 @@ if (markets.length > 0) {
       </section>
     </main>`;
   const outPath = join(dist, 'markets', 'index.html');
-  mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(
+  writePage(
     outPath,
     handoffs(
       page({
@@ -338,6 +355,39 @@ if (markets.length > 0) {
     ),
   );
 }
+
+// ── The not-found page ────────────────────────────────────────────────────
+// GitHub Pages answers an unknown path with `404.html` from the published
+// root. It wears the same frame as every other page, with the home links
+// resolved under the base path, so a mistyped route still lands a visitor
+// somewhere they can use.
+const notFoundBody = `<main id="main">
+      <section class="doc wrap" aria-labelledby="doc-title">
+        <div class="doc-head">
+          <span class="eyebrow">Not found</span>
+          <h1 id="doc-title">That page is not here.</h1>
+          <p style="margin-top: var(--gap); color: var(--text-dim)">
+            The address may be mistyped, or the page may have moved.
+          </p>
+        </div>
+        <div class="doc-body">
+          <h2>Where to go</h2>
+          <p><a href="/">Go to the Loon8 home page</a></p>
+        </div>
+      </section>
+    </main>`;
+writePage(
+  join(dist, '404.html'),
+  handoffs(
+    page({
+      body: notFoundBody,
+      title: 'Not found - Loon8',
+      description: 'The requested page is not on the Loon8 site.',
+      depth: 1,
+      tagline: homeTagline,
+    }),
+  ),
+);
 
 // ── Report ────────────────────────────────────────────────────────────────
 // Print what shipped and what it weighs. A page's weight is a design

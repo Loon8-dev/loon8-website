@@ -38,11 +38,13 @@ make install     # nothing to install; kept so every repository answers the same
 make build       # src/ -> dist/, prints the weight of each file
 make start       # serve dist/ on http://localhost:4321
 make lint        # the artifact checks, plus every in-page link must resolve
-make deploy      # publish dist/ to the bank's own host (see below)
+make check       # lint, then build
 make clean
 ```
 
-`PORT=8080 make start` serves on another port.
+`PORT=8080 make start` serves on another port. `LOON8_BASE_PATH=/loon8-website`
+prepends a prefix to every local URL at build time (and the local server strips
+it again), so a project-site build can be previewed.
 
 ## Markets and the brand line
 
@@ -67,22 +69,30 @@ The Android application's store link is deployment data too (`SITE-7`):
 `LOON8_APP_STORE_URL=https://...` renders the link once the app is published,
 and an unset value renders no link rather than a dead one.
 
-## Deploy
+## Deploy (GitHub Pages)
 
-The site is a customer site, not a documentation site: it is not published by
-the platform's `site` CI lane (that lane publishes to GitHub Pages, where the
-developer docs sites live). It has its own deploy target, and the host and the
-domain are deployment data, never repository artifacts:
+`.github/workflows/pages.yml` builds the site and publishes `dist/` with the
+official Pages actions (`upload-pages-artifact` + `deploy-pages`). It runs on a
+push to `main` and on `workflow_dispatch`.
 
-```
-make deploy LOON8_SITE_DOMAIN=bank.example.com LOON8_SITE_TARGET=user@host:/var/www/loon8
-```
+A GitHub Pages **project site** is served from `/<repo>/`, so the workflow
+passes the repository name as `LOON8_BASE_PATH` and the build rewrites every
+root-relative URL under it. A custom domain or a user site serves from the
+root; set the repository variable `LOON8_BASE_PATH` to `/` (or leave it empty)
+to build without the prefix.
 
-`LOON8_SITE_DOMAIN` is the site's own hostname (the certificate's name) and
-`LOON8_SITE_TARGET` is where `dist/` is published - a local directory, or an
-`user@host:/path` ssh target. The deploy builds, publishes, asserts the host's
-certificate names the domain, checks the plain-http redirect, and refuses a
-`site.json` in the published tree: this repository publishes no docs manifest.
+The published tree carries what Pages needs:
+
+- `.nojekyll`, so the tree is served as written rather than run through Jekyll.
+- `404.html`, which Pages serves for an unknown path; it wears the shared frame
+  and links home under the base path.
+- Directory indexes (`legal/terms/index.html`, `markets/ca/index.html`), so the
+  clean routes (`/legal/terms`, `/markets/ca`) resolve without a `.html` file.
+
+Deployment data is read from the same environment as a local build:
+`LOON8_APP_URL`, `LOON8_MARKETS`, `LOON8_MARKET`, `LOON8_APP_STORE_URL`.
+In the workflow they are optional repository variables: unset, the build warns
+and still publishes (the tagline is empty and no market page is built).
 
 ## The checks
 
@@ -104,10 +114,13 @@ src/styles.css      the design system: tokens, layout, components
 src/hero.js         the live background (raw WebGL, no dependency)
 src/site.js         navigation state and the reveal observer
 src/fonts/          the brand face, a WOFF2 subset and its OFL licence
+src/logos/          the three logo masters the site ships
 scripts/build.mjs   build: assembles pages, brands the logos, reports weight
+scripts/base.mjs    the base path: root, or /<repo> on a project-site host
 scripts/serve.mjs   a local static server over dist/
 scripts/check.mjs   the artifact, link and shipping checks
 scripts/harvest.mjs a no-op, so the shared site lane runs unmodified
+.github/workflows/pages.yml  build + deploy to GitHub Pages
 ```
 
 ## The brand face
@@ -148,14 +161,19 @@ and `U+E101` are the two marks.
 
 ## The logos
 
-Four masters in the group's `logo/` directory, each with one job, so nothing
-is ever scaled from a size it was not drawn for:
+Three masters in `src/logos/`, each with one job, so nothing is ever scaled
+from a size it was not drawn for:
 
 | Master | What it is | Where it is used |
 |---|---|---|
 | `loon8-logo-small.svg` | the coin alone | **favicon only** |
 | `loon8-logo.svg` | the wordmark lockup | navigation, footer |
 | `loon8-logo-big.svg` | the illustrated coin | the hero and the closing section |
+
+The masters are committed here (copied from the group's `logo/` directory) so
+a standalone checkout carries every build input: GitHub Pages builds this
+repository on its own, with no sibling directories. Keep the copies in sync
+with the group masters when the mark changes.
 
 `loon8-logo-big-tagline.svg` is deliberately **not shipped**. Its tagline is
 outline paths with the wording only in `aria-label`, so the brand line could
@@ -166,8 +184,7 @@ The master stays in the group for whoever re-exports it.
 The two small masters are drawn with `fill="currentColor"`. A standalone
 image cannot inherit the page's colour, so the build writes the brand gold
 into those copies. The two big masters carry their own gold gradients and
-are shipped as drawn. No master is ever modified, and this repository never
-depends on the group directory at runtime.
+are shipped as drawn. No master is ever modified.
 
 The wordmark is sized by width, not height: the lockup interleaves the coin
 with the lettering, so at 54px wide the letters collapse into one another.

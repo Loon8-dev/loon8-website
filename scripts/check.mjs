@@ -19,9 +19,14 @@ import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 
 import { loadMarkets } from './markets.mjs';
+import { loadBasePath } from './base.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const srcRoot = join(root, 'src');
+
+// The prefix the built site is served under: empty at the root or on a
+// custom domain, `/repo` on a GitHub Pages project site.
+const base = loadBasePath();
 
 const problems = [];
 
@@ -68,18 +73,21 @@ for (const path of walk(srcRoot)) {
 
 const PAGES = new Map([
   ['index.html', 'index.html'],
-  ['legal-terms.html', 'legal/terms.html'],
-  ['legal-privacy.html', 'legal/privacy.html'],
-  ['legal-disclosures.html', 'legal/disclosures.html'],
+  ['legal-terms.html', 'legal/terms/index.html'],
+  ['legal-privacy.html', 'legal/privacy/index.html'],
+  ['legal-disclosures.html', 'legal/disclosures/index.html'],
 ]);
+
+/** The route a built page answers at, with no trailing slash. */
+function routeOf(out) {
+  return `/${out.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '')}`;
+}
 
 /** Routes that leave this site on purpose, by design, not by omission. */
 const HANDOFF = new Set(['/open-an-account', '/sign-in']);
 
 /** Page routes the build produces, as a visitor would write them. */
-const ROUTES = new Set(
-  [...PAGES.values()].map((out) => `/${out.replace(/index\.html$/, '').replace(/\.html$/, '')}`),
-);
+const ROUTES = new Set([...PAGES.values()].map(routeOf));
 
 // The market pages are generated from the market records (LOON8_MARKETS), not
 // from a source file: the source carries no market-specific content (SITE-5,
@@ -195,9 +203,9 @@ for (const [srcFile, out] of PAGES) {
     problems.push(`legal pages: src/${srcFile} is missing (it builds ${out})`);
   }
   // Every page the footer links to must be one this build produces.
-  const route = `/${out.replace(/\.html$/, '')}`;
-  if (!ROUTES.has(route) && route !== '/index') {
-    problems.push(`legal pages: /${out.replace(/\.html$/, '')} is linked but no route exists for it`);
+  const route = routeOf(out);
+  if (!ROUTES.has(route) && route !== '/index' && route !== '/') {
+    problems.push(`legal pages: ${route} is linked but no route exists for it`);
   }
 }
 
@@ -265,11 +273,18 @@ if (!hasDist) {
   // attribute makes a screen reader read the file name.
 
   // The generated market pages are built pages too: check them exactly as a
-  // source page (one h1, one main, assets present).
-  const builtPages = [...PAGES.values()];
+  // source page (one h1, one main, assets present). The 404 page and the
+  // Pages marker are required of the published tree.
+  if (!existsSync(join(distRoot, '.nojekyll'))) {
+    problems.push('.nojekyll: missing from dist/ (GitHub Pages would run Jekyll)');
+  }
+  if (!existsSync(join(distRoot, '404.html'))) {
+    problems.push('404.html: missing from dist/ (GitHub Pages serves it for unknown paths)');
+  }
+  const builtPages = [...PAGES.values(), '404.html'];
   if (markets.length > 0) {
     builtPages.push('markets/index.html');
-    for (const m of markets) builtPages.push(`markets/${m.code}.html`);
+    for (const m of markets) builtPages.push(`markets/${m.code}/index.html`);
   }
   for (const out of builtPages) {
     if (!existsSync(join(distRoot, out))) {
@@ -304,16 +319,37 @@ if (!hasDist) {
     // No page shows a broken asset (TST-5): every local `src=`/`href=` that
     // names a built asset must exist under dist/. A link to an absolute URL
     // (the app handoff, an external page) leaves the site and is not checked.
+    // Under a base path, every local URL must carry the prefix and resolve
+    // beneath dist/ once it is stripped.
     for (const m of html.matchAll(/\b(?:src|href)="(\/[^"]+\.[a-z0-9]+)"/gi)) {
-      const asset = m[1];
+      let asset = m[1];
+      if (base) {
+        if (!asset.startsWith(`${base}/`)) {
+          problems.push(`${out}: asset "${asset}" does not sit under the base path ${base}`);
+          continue;
+        }
+        asset = asset.slice(base.length);
+      }
       if (!existsSync(join(distRoot, asset))) {
-        problems.push(`${out}: broken asset "${asset}" (not in dist/)`);
+        problems.push(`${out}: broken asset "${m[1]}" (not in dist/)`);
       }
     }
     // The stylesheet and scripts the layout links must exist too.
-    for (const m of html.matchAll(/\b(?:src|href)="(\/assets\/[^"]+)"/gi)) {
-      if (!existsSync(join(distRoot, m[1]))) {
+    for (const m of html.matchAll(/\b(?:src|href)="(\/[^"]+\/assets\/[^"]+)"/gi)) {
+      let asset = m[1];
+      if (base && asset.startsWith(`${base}/`)) asset = asset.slice(base.length);
+      if (!existsSync(join(distRoot, asset))) {
         problems.push(`${out}: broken asset "${m[1]}" (not in dist/)`);
+      }
+    }
+    // Local page routes must also carry the base path when one is configured.
+    if (base) {
+      for (const m of html.matchAll(/\bhref="(\/(?!\/)[^"#?]*)"/g)) {
+        const href = m[1];
+        if (/\.[a-z0-9]+$/i.test(href)) continue;
+        if (!href.startsWith(`${base}/`) && href !== base) {
+          problems.push(`${out}: link "${href}" does not sit under the base path ${base}`);
+        }
       }
     }
     if ((html.match(/<main\b/g) || []).length !== 1) {

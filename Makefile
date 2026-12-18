@@ -13,7 +13,7 @@
 SHELL := /bin/bash
 PORT ?= 4321
 
-.PHONY: help install build start lint deploy clean
+.PHONY: help install build start lint check deploy clean
 
 help: ## This help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -31,13 +31,7 @@ start: ## Serve the site locally on http://localhost:$(PORT)
 lint: ## Check the site: no banned characters, every link resolves
 	@node scripts/check.mjs
 
-deploy: ## Publish dist/ to the bank's own host (needs LOON8_SITE_DOMAIN, LOON8_SITE_TARGET)
-	@if [ -z "$(LOON8_SITE_DOMAIN)" ] || [ -z "$(LOON8_SITE_TARGET)" ]; then \
-		echo "ERROR: LOON8_SITE_DOMAIN and LOON8_SITE_TARGET are deployment data." >&2; \
-		echo "       make deploy LOON8_SITE_DOMAIN=bank.example LOON8_SITE_TARGET=user@host:/var/www/site" >&2; \
-		exit 1; \
-	fi
-	@node scripts/deploy.mjs
+check: build lint ## Build, then lint the site
 
 clean: ## Remove build output and scratch
 	@rm -rf dist .tmp

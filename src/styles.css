@@ -78,7 +78,9 @@
 
 @font-face {
   font-family: "Loon8";
-  src: url("/assets/fonts/loon8-semibold.woff2") format("woff2");
+  /* Relative to this stylesheet so the face resolves under whatever path
+     the site is served from. */
+  src: url("fonts/loon8-semibold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: block;

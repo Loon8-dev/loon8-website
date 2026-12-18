@@ -28,9 +28,9 @@ does this do that forty lines cannot".
 
 ## Content integrity
 
-- **The mark is copied, not fetched.** The build reads the master SVG from the
-  group root at build time and writes a branded copy into `dist/`. The site
-  makes no request across a repository boundary at runtime.
+- **The mark is copied, not fetched.** The build reads the master SVG from
+  `src/logos/` and writes a branded copy into `dist/`. The site makes no
+  request across a repository boundary at runtime.
 - **Every asset is same origin.** No CDN, no font host, no script from another
   domain, so there is no third party who can change what a visitor sees.
 - **No inline event handlers and no `eval`.** The scripts are modules, loaded

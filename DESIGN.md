@@ -205,7 +205,8 @@ numbers, so nothing teaches the reader the opposite of what the product does.
 ### The four marks
 
 There are four logo masters and each has one job, so nothing is ever scaled
-from a size it was not drawn for.
+from a size it was not drawn for. The three the site ships live in
+`src/logos/`:
 
 | Master | Used for | Why |
 |---|---|---|
@@ -250,7 +251,28 @@ custody, a decision records the limit it was checked against.
 No vendor is named anywhere in this repository. Market and licence specifics
 are environment data and are not written here.
 
-## 6. What is deliberately absent
+## 6. Hosting
+
+The site is published to GitHub Pages by `.github/workflows/pages.yml`.
+
+- **A project site lives under a prefix.** GitHub Pages serves
+  `https://<org>.github.io/<repo>/`, so the build takes the prefix from
+  `LOON8_BASE_PATH` (the workflow passes the repository name) and rewrites
+  every root-relative `href` and `src` under it as each page is written. A
+  custom domain serves from the root and passes `/`. The stylesheet's font
+  URL is relative for the same reason.
+- **Clean routes are directory indexes.** The build writes
+  `legal/terms/index.html` and `markets/ca/index.html` rather than
+  `.html` files, so `/legal/terms` and `/markets/ca` resolve on a static
+  host with no rewrite rules.
+- **`.nojekyll`** keeps GitHub Pages from running the tree through Jekyll.
+- **`404.html`** is the page GitHub Pages serves for an unknown path; it
+  wears the shared frame and links home under the base path.
+- **The tree is self-contained.** The logo masters live in `src/logos/`
+  so a standalone checkout (which is what a Pages build is) has every
+  input; the build never reads a sibling repository.
+
+## 7. What is deliberately absent
 
 - **No framework and no bundler.** Two scripts and one stylesheet, served as
   written.

@@ -13,8 +13,11 @@ import { extname, join, normalize } from 'node:path';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { loadBasePath } from './base.mjs';
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const port = Number(process.env.PORT || 4321);
+const base = loadBasePath();
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -33,7 +36,17 @@ if (!existsSync(root)) {
 }
 
 createServer((req, res) => {
-  const url = decodeURIComponent((req.url || '/').split('?')[0]);
+  let url = decodeURIComponent((req.url || '/').split('?')[0]);
+  // A project-site build lives under its base path: strip it so the same
+  // dist/ serves both ways, and send the root to the base path.
+  if (base) {
+    if (url === '/' || url === base) {
+      res.writeHead(302, { location: `${base}/` });
+      res.end();
+      return;
+    }
+    if (url.startsWith(`${base}/`)) url = url.slice(base.length) || '/';
+  }
   // Normalise and confine to dist/: a request can never escape the site.
   let path = normalize(join(root, url));
   if (!path.startsWith(root)) {
@@ -42,18 +55,17 @@ createServer((req, res) => {
   }
   if (existsSync(path) && statSync(path).isDirectory()) path = join(path, 'index.html');
 
-  // Extensionless routes: `/legal/terms` resolves to `legal/terms.html`, the
-  // same way a static host maps a page route to its file. A directory route
-  // resolves to its index.
+  // Extensionless routes: `/legal/terms` resolves to `legal/terms/index.html`
+  // or `legal/terms.html`, the same way a static host maps a route to a file.
   if (!existsSync(path) && !extname(path)) {
-    if (existsSync(`${path}.html`)) path = `${path}.html`;
-    else if (existsSync(join(path, 'index.html'))) path = join(path, 'index.html');
+    if (existsSync(join(path, 'index.html'))) path = join(path, 'index.html');
+    else if (existsSync(`${path}.html`)) path = `${path}.html`;
   }
 
   if (!existsSync(path)) {
-    // A route the page links to but the site does not yet have: a clean 404
-    // that still looks like the site, not a bare server page.
-    const fallback = join(root, 'index.html');
+    // A route the page links to but the site does not yet have: the Pages
+    // not-found page if the build wrote one, else the home page.
+    const fallback = join(root, '404.html');
     if (existsSync(fallback)) {
       res.writeHead(404, { 'content-type': types['.html'] });
       res.end(readFileSync(fallback));

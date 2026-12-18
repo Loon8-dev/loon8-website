@@ -1,0 +1,88 @@
+# SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
+# SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
+# SPDX-FileCopyrightText: Copyright Contributors to the Loon8
+# SPDX-License-Identifier: Apache-2.0
+
+# Publish the site to GitHub Pages.
+#
+# The site is static: harvest (a no-op), build and then the official Pages
+# artifact. It does not depend on the platform's shared `site` lane, which
+# classifies a repository by a Docusaurus `site.json`; this repository has
+# none and never will.
+#
+# A project site is served from /<repo>/, so the build receives its base path
+# from the repository name (or the environment override when the Pages site
+# is configured for a custom domain, where LOON8_BASE_PATH is "/"). The
+# customer app origin and the market records are optional here: without
+# them the build warns and the site still publishes.
+
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Harvest
+        run: npm run harvest
+
+      - name: Build
+        env:
+          LOON8_BASE_PATH: ${{ vars.LOON8_BASE_PATH || format('/{0}', github.event.repository.name) }}
+          LOON8_APP_URL: ${{ vars.LOON8_APP_URL }}
+          LOON8_MARKETS: ${{ vars.LOON8_MARKETS }}
+          LOON8_MARKET: ${{ vars.LOON8_MARKET }}
+          LOON8_APP_STORE_URL: ${{ vars.LOON8_APP_STORE_URL }}
+        run: npm run build
+
+      - name: Check
+        env:
+          LOON8_BASE_PATH: ${{ vars.LOON8_BASE_PATH || format('/{0}', github.event.repository.name) }}
+          LOON8_MARKETS: ${{ vars.LOON8_MARKETS }}
+        run: npm run lint
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    name: deploy (GitHub Pages)
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        id: config
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
