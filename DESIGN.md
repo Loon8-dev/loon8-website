@@ -128,7 +128,7 @@ A decoration has obligations:
 ### The hero is the mark and the tagline
 
 On the first screen the brand is the message. The hero is the coin drawn large
-and "Watch Your Loonie Rise" set in the brand face, then the two actions.
+and the market tagline set in the brand face (resolved from the market record), then the two actions.
 Nothing else: the product explanation starts one screen down, in the section on
 the limit, because a hero that also explains the product competes with itself.
 

@@ -44,6 +44,29 @@ make clean
 
 `PORT=8080 make start` serves on another port.
 
+## Markets and the brand line
+
+The brand line ("Watch Your Loonie Rise" in Canada) names the currency of the
+market it speaks to, and each market has its own page with what applies there.
+Both are **market data** resolved at build time from the market records, never
+written into the site source (SITE-5, BRD-19):
+
+```
+LOON8_MARKETS=/path/to/markets.json
+LOON8_MARKET=ca                      # the default market (else the first record)
+```
+
+A market record is `{ code, name, currency, tagline, disclosures }`. The build
+substitutes the default market's `tagline` into the home page and generates
+`markets/<code>.html` per record plus a `markets/` index. Without records the
+tagline is left empty and no market page is built; `make lint` reports the
+missing market data rather than passing a page that names a market it cannot
+know.
+
+The Android application's store link is deployment data too (`SITE-7`):
+`LOON8_APP_STORE_URL=https://...` renders the link once the app is published,
+and an unset value renders no link rather than a dead one.
+
 ## Deploy
 
 The site is a customer site, not a documentation site: it is not published by
@@ -137,7 +160,7 @@ is ever scaled from a size it was not drawn for:
 `loon8-logo-big-tagline.svg` is deliberately **not shipped**. Its tagline is
 outline paths with the wording only in `aria-label`, so the brand line could
 not be read, selected, translated or changed per market. The coin is used
-alone and the tagline, "Watch Your Loonie Rise", is set as text in the page.
+alone and the tagline is set as text in the page from the market record (see "Markets and the brand line").
 The master stays in the group for whoever re-exports it.
 
 The two small masters are drawn with `fill="currentColor"`. A standalone

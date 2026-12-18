@@ -18,6 +18,8 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 
+import { loadMarkets } from './markets.mjs';
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const srcRoot = join(root, 'src');
 
@@ -79,6 +81,26 @@ const ROUTES = new Set(
   [...PAGES.values()].map((out) => `/${out.replace(/index\.html$/, '').replace(/\.html$/, '')}`),
 );
 
+// The market pages are generated from the market records (LOON8_MARKETS), not
+// from a source file: the source carries no market-specific content (SITE-5,
+// BRD-19). When the records are supplied, their routes are valid link targets;
+// when they are not, the footer's /markets/ link is still a route the build
+// emits only with market data, so the check says so rather than failing on a
+// build that legitimately has none.
+let markets = [];
+let marketsError = '';
+try {
+  markets = loadMarkets().markets;
+} catch (e) {
+  marketsError = e.message;
+  problems.push(`markets: ${marketsError}`);
+}
+const MARKETS_INDEX = '/markets';
+for (const m of markets) {
+  ROUTES.add(`${MARKETS_INDEX}/${m.code}`);
+}
+if (markets.length > 0) ROUTES.add(MARKETS_INDEX);
+
 /** A link to a file with an extension is an asset, not a page route. */
 const isAsset = (href) => /\.[a-z0-9]+$/i.test(href);
 
@@ -136,6 +158,23 @@ for (const file of [...PAGES.keys(), 'layout.html']) {
 }
 
 for (const problem of linkProblems) problems.push(problem);
+
+// ── The brand line and market content are data, not source (SITE-5, BRD-19)
+// The tagline names the market's currency, so it cannot be written in the
+// source: it is resolved per market at build time. No page may hard-code a
+// market-specific currency phrase either.
+const TAGLINE_SOURCES = [/Watch Your Loonie Rise/i, /Watch Your Dollar Rise/i];
+for (const path of walk(srcRoot)) {
+  if (extname(path) !== '.html') continue;
+  const text = readFileSync(path, 'utf8');
+  for (const re of TAGLINE_SOURCES) {
+    if (re.test(text)) {
+      problems.push(
+        `${relative(root, path)}: hard-codes a market tagline - the brand line is market data`,
+      );
+    }
+  }
+}
 
 // ── The two actions reach the app, and the legal pages exist (TST-5) ─────
 // The site sells one thing and offers one way in:
@@ -225,7 +264,18 @@ if (!hasDist) {
   // An `<img>` needs either alt text or an explicit empty alt. A missing alt
   // attribute makes a screen reader read the file name.
 
-  for (const [file, out] of PAGES) {
+  // The generated market pages are built pages too: check them exactly as a
+  // source page (one h1, one main, assets present).
+  const builtPages = [...PAGES.values()];
+  if (markets.length > 0) {
+    builtPages.push('markets/index.html');
+    for (const m of markets) builtPages.push(`markets/${m.code}.html`);
+  }
+  for (const out of builtPages) {
+    if (!existsSync(join(distRoot, out))) {
+      problems.push(`${out}: built page is missing from dist/ (market pages come from LOON8_MARKETS)`);
+      continue;
+    }
     const raw = readFileSync(join(distRoot, out), 'utf8');
     // Strip comments first: the layout's own comment mentions the elements
     // it describes, and a check that counts those is counting prose.

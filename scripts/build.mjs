@@ -16,6 +16,8 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statS
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { loadMarkets, defaultMarket, appStoreUrl } from './markets.mjs';
+
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const src = join(root, 'src');
@@ -121,6 +123,9 @@ const layout = readFileSync(join(src, 'layout.html'), 'utf8');
 
 const appUrl = (process.env.LOON8_APP_URL || '').replace(/\/$/, '');
 
+/** Whether any market record was supplied (SITE-5): decides the markets link. */
+let hasMarkets = false;
+
 if (!appUrl) {
   console.warn(
     'build: LOON8_APP_URL is unset; "Open an account" and "Sign in" point at\n' +
@@ -140,13 +145,30 @@ function appHref(path) {
  * so the navigation's in-page anchors point at the home page from anywhere
  * else rather than at an id that is not on this page.
  */
-function page({ body, title, description, depth }) {
+function page({ body, title, description, depth, tagline, market }) {
   const home = depth === 0 ? '' : '/';
+  const store = appStoreUrl();
+  // SITE-7: the store link exists only once the app is published; an unset
+  // value renders no list item rather than a dead link.
+  const storeItem = store
+    ? `<li><a href="${store}">Get the Android app</a></li>`
+    : '';
+  // SITE-5: the markets index exists only when market records were supplied;
+  // without them there is no page to link to.
+  const marketsItem = hasMarkets
+    ? '<li><a href="/markets/">Markets</a></li>'
+    : '';
+  // The body is substituted FIRST so the placeholders inside a page (the
+  // tagline, the market name) are resolved by the same pass as the layout's.
   return layout
+    .replaceAll('{{content}}', body)
     .replaceAll('{{title}}', title)
     .replaceAll('{{description}}', description)
     .replaceAll('{{home}}', home)
-    .replaceAll('{{content}}', body);
+    .replaceAll('{{tagline}}', tagline)
+    .replaceAll('{{market}}', market || '')
+    .replaceAll('{{markets-item}}', marketsItem)
+    .replaceAll('{{store-item}}', storeItem);
 }
 
 /**
@@ -192,11 +214,129 @@ const meta = {
   },
 };
 
+// ── The markets ────────────────────────────────────────────────────────────
+// The brand line and each market's disclosures are market data, resolved here
+// from the market records (LOON8_MARKETS), never written into the source. The
+// default market (LOON8_MARKET, else the first record) sets the home page's
+// tagline; one page per market is generated under /markets/.
+const { markets, source: marketsSource } = loadMarkets();
+hasMarkets = markets.length > 0;
+const homeMarket = defaultMarket(markets);
+const homeTagline = homeMarket ? homeMarket.tagline : '';
+
+if (!homeMarket) {
+  console.warn(
+    'build: LOON8_MARKETS is unset; the tagline is left empty and no market page is built.\n' +
+      '       Set it to the jurisdiction registry export for a real build.',
+  );
+}
+
 for (const [file, info] of Object.entries(meta)) {
   const body = readFileSync(join(src, file), 'utf8');
   const out = join(dist, info.out);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, handoffs(page({ body, ...info })));
+  writeFileSync(
+    out,
+    handoffs(page({ body, ...info, tagline: homeTagline })),
+  );
+}
+
+/** One market page: what applies where the visitor lives, from the record. */
+function marketPage(market) {
+  const body = `<main id="main">
+      <section class="doc wrap" aria-labelledby="doc-title">
+        <div class="doc-head">
+          <span class="eyebrow">Market</span>
+          <h1 id="doc-title">Loon8 in ${escapeHtml(market.name)}</h1>
+          <p style="margin-top: var(--gap); color: var(--text-dim)">
+            What applies to a Loon8 account and card in ${escapeHtml(market.name)}.
+          </p>
+        </div>
+        <div class="doc-body">
+          <h2>Disclosures</h2>
+          <p>${escapeHtml(market.disclosures)}</p>
+          <h2>Currency</h2>
+          <p>Card purchases and balances are kept in ${escapeHtml(market.currency)}.</p>
+          <p class="doc-note">
+            This page is generated from the market record at build time; it is
+            not written in the site source.
+          </p>
+        </div>
+      </section>
+    </main>`;
+  const title = `${escapeHtml(market.name)} - Loon8`;
+  const description = `What applies to a Loon8 card in ${market.name}: disclosures and currency.`;
+  return handoffs(
+    page({
+      body,
+      title,
+      description,
+      depth: 1,
+      tagline: market.tagline,
+      market: market.name,
+    }),
+  );
+}
+
+/** Escape text for HTML content: market data is data, never markup. */
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+for (const market of markets) {
+  const outPath = join(dist, 'markets', `${market.code}.html`);
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, marketPage(market));
+}
+if (markets.length > 0) {
+  console.log(
+    `build: ${markets.length} market page(s) from ${marketsSource} (default: ${homeMarket.code})`,
+  );
+}
+
+/** The markets index: one entry per market, from the records. */
+if (markets.length > 0) {
+  const items = markets
+    .map(
+      (m) =>
+        `<li><a href="/markets/${m.code}">${escapeHtml(m.name)} (${escapeHtml(m.currency)})</a></li>`,
+    )
+    .join('\n            ');
+  const body = `<main id="main">
+      <section class="doc wrap" aria-labelledby="doc-title">
+        <div class="doc-head">
+          <span class="eyebrow">Markets</span>
+          <h1 id="doc-title">Where Loon8 operates</h1>
+          <p style="margin-top: var(--gap); color: var(--text-dim)">
+            Each market has its own page with what applies there.
+          </p>
+        </div>
+        <div class="doc-body">
+          <h2>Markets</h2>
+          <ul>
+            ${items}
+          </ul>
+        </div>
+      </section>
+    </main>`;
+  const outPath = join(dist, 'markets', 'index.html');
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(
+    outPath,
+    handoffs(
+      page({
+        body,
+        title: 'Markets - Loon8',
+        description: 'The markets Loon8 operates in, each with its own page.',
+        depth: 1,
+        tagline: homeTagline,
+      }),
+    ),
+  );
 }
 
 // ── Report ────────────────────────────────────────────────────────────────
