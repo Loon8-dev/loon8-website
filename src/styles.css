@@ -60,10 +60,10 @@
 
 /* ── The brand face ─────────────────────────────────────────────────────────
    Loon8, the face the app uses, bundled locally. It is a MODIFIED
-   MuseoModerno - the brand turns a letter through 180 degrees in two places
-   and renames the family - licensed under the SIL Open Font License 1.1 with
-   no Reserved Font Name, so this derivative ships under the same licence
-   (OFL.txt alongside the files).
+   MuseoModerno - the brand turns letters through 180 degrees in three
+   places and renames the family - licensed under the SIL Open Font License
+   1.1 with no Reserved Font Name, so this derivative ships under the same
+   licence (OFL.txt alongside the files).
 
    It is a local asset on purpose: no network request, no third-party host,
    and no screen ever renders in a fallback face while a font is fetched.

@@ -142,11 +142,12 @@ fetched. That matters for two reasons: no third-party host can change what
 a customer sees, and no screen ever renders in a fallback face while a font
 arrives.
 
-It is a modified MuseoModerno - the brand turns a letter through 180 degrees in
-two places, so the lowercase `w` is an upside-down `m` and the capital `M` an
-upside-down `W`, and the family is renamed to Loon8 - licensed under the SIL
-Open Font License 1.1 with no Reserved Font Name. A derivative must ship under
-the same licence, so `OFL.txt` travels beside the files.
+It is a modified MuseoModerno - the brand turns letters through 180 degrees in
+three places, so the lowercase `w` is an upside-down `m`, the capital `M` an
+upside-down `W` and the capital `N` an upside-down `U`, and the family is
+renamed to Loon8 - licensed under the SIL Open Font License 1.1 with no
+Reserved Font Name. A derivative must ship under the same licence, so `OFL.txt`
+travels beside the files.
 
 The face also carries the two brand marks as glyphs: U+E100 draws the wordmark
 and U+E101 the knot, generated from `logo/*.svg` by the app's
