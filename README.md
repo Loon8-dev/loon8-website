@@ -134,11 +134,12 @@ WOFF2 subset (`src/fonts/`, about 7.3 KB) with its licence beside it.
 
 Loon8 is a modified MuseoModerno: the brand turns letters through 180 degrees
 in three places, so the `w` is an upside-down `m`, the `M` an upside-down `W`,
-and the `N` an upside-down `U`, and the family is renamed to Loon8 so the
-binary, the styles and the brand all name one face. It is licensed under the
-SIL Open Font License 1.1 with no Reserved Font Name, which allows these
-changes and requires the derivative to ship under the same licence - that is
-why `OFL.txt` is in the repository and in `dist/`.
+and the `N` an upside-down `U`; the capital `L`'s arm is extended to the `N`'s
+drawn width while keeping the L's own tight right sidebearing; and the family
+is renamed to Loon8 so the binary, the styles and the brand all name one face.
+It is licensed under the SIL Open Font License 1.1 with no Reserved Font Name,
+which allows these changes and requires the derivative to ship under the same
+licence - that is why `OFL.txt` is in the repository and in `dist/`.
 
 The subset is cut from the app's masters and carries the two brand marks as
 well: U+E100 draws the wordmark and U+E101 the knot, so the file matches the
