@@ -148,7 +148,8 @@ upside-down `W` and the capital `N` an upside-down `U`; the capital `L`'s arm
 is extended to the `N`'s drawn width while keeping the L's own tight right
 sidebearing; the capital `J` is a lowercase `u` bowl with a cap-height right
 stem under a short serif and a half x-height left terminal; the capital `Q`'s
-tail is centred on the bowl's bottom ring; and the family is renamed to Loon8
+tail is centred on the bowl's bottom ring; the lowercase `q` is a horizontal
+mirror of the lowercase `p`; and the family is renamed to Loon8
 - licensed under the SIL Open Font License 1.1 with no Reserved Font Name. A
 derivative must ship under the same licence, so `OFL.txt` travels beside the
 files.
