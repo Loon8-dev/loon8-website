@@ -51,7 +51,7 @@ it again), so a project-site build can be previewed.
 The brand line ("Watch Your Loonie Rise" in Canada) names the currency of the
 market it speaks to, and each market has its own page with what applies there.
 Both are **market data** resolved at build time from the market records, never
-written into the site source (SITE-5, BRD-19):
+written into the site source 
 
 ```
 LOON8_MARKETS=/path/to/markets.json
@@ -65,7 +65,7 @@ tagline is left empty and no market page is built; `make lint` reports the
 missing market data rather than passing a page that names a market it cannot
 know.
 
-The Android application's store link is deployment data too (`SITE-7`):
+The Android application's store link is deployment data too (``):
 `LOON8_APP_STORE_URL=https://...` renders the link once the app is published,
 and an unset value renders no link rather than a dead one.
 
